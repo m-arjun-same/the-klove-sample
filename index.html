@@ -46,7 +46,11 @@ nav#nav a:hover{color:var(--red)}
 .cta em{width:38px;height:38px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-style:normal;font-size:19px;margin-left:3px}
 .cta:hover span,.cta:hover em{background:var(--red)}
 .stage{position:relative;display:grid;place-items:center}
-.ring{position:absolute;width:min(540px,92vw);aspect-ratio:1;border-radius:50%;border:46px solid var(--red);border-top-color:transparent;transform:rotate(24deg);z-index:3;pointer-events:none}
+.ring{position:absolute;width:min(540px,92vw);aspect-ratio:1;z-index:3;pointer-events:none}
+.ring svg{width:100%;height:100%;display:block;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:8.6}
+.ringTrack{stroke:rgba(241,52,38,.18)}
+.ringFill{stroke:var(--red)}
 .dish{width:min(460px,80vw);aspect-ratio:1;object-fit:cover;border-radius:50%;position:relative;z-index:2;box-shadow:0 40px 80px rgba(16,18,20,.25)}
 .heroRight{text-align:left;justify-self:end;max-width:230px}
 .heroRight img{width:190px;height:150px;object-fit:cover;border-radius:18px;display:block;margin-bottom:22px}
@@ -174,7 +178,7 @@ footer .tag{text-align:center;color:#c9c9c9;margin:20px auto 44px;max-width:460p
  .wrap{padding:0 16px}.hours{display:none}
  .hero{padding-top:96px}
  .heroGrid{grid-template-columns:1fr;text-align:left}
- .stage{order:-1}.dish{width:min(340px,82vw)}.ring{border-width:30px;width:min(360px,88vw)}
+ .stage{order:-1}.dish{width:min(340px,82vw)}.ring{width:min(360px,88vw)}
  .heroRight{justify-self:start;display:flex;gap:16px;align-items:center;max-width:none}
  .heroRight img{width:110px;height:86px;margin:0}
  .giant{white-space:normal;font-size:17vw}
@@ -242,7 +246,7 @@ header.scrolled .logo,header.scrolled .hours{box-shadow:0 10px 30px rgba(16,18,2
     <h2>Fine dining, banquets, a dance floor and private dining — one address in Jagamara.</h2>
     <a class="cta" href="https://wa.me/918118050960?text=Hi%20THE%20KLOVE%2C%20I%20want%20to%20book" target="_blank" rel="noopener"><span>BOOK A TABLE</span><em>+</em></a>
    </div>
-   <div class="stage"><div class="ring" id="ring"></div><img class="dish" id="heroDish" src="assets/plate-biryani.webp" alt="Biryani plate at THE KLOVE"></div>
+   <div class="stage"><div class="ring" id="ring"><svg viewBox="0 0 100 100" aria-hidden="true"><circle class="ringTrack" cx="50" cy="50" r="45.7"/><circle class="ringFill" id="ringFill" cx="50" cy="50" r="45.7"/></svg></div><img class="dish" id="heroDish" src="assets/plate-biryani.webp" alt="Biryani plate at THE KLOVE"></div>
    <div class="heroRight">
     <img src="assets/tandoori.jpg" alt="Tandoori starter at THE KLOVE">
     <p>We serve North Indian, Chinese &amp; biryani — every day, 11 to 11.</p>
@@ -574,9 +578,11 @@ const DISHES=[
 ];
 DISHES.forEach(d=>{const i=new Image();i.src=d.src;});
 const plateStage=document.querySelector('.stage'),plateDish=document.getElementById('heroDish');
-let cur=0,rolling=false,wheelLock=0,hovering=false;
+let cur=0,rolling=false,wheelLock=0,hovering=false,progress=0;
+const ringFill=document.getElementById('ringFill'),CIRC=2*Math.PI*45.7;
+ringFill.style.strokeDasharray=CIRC;ringFill.style.strokeDashoffset=CIRC;
 function go(dir){
- if(rolling)return; rolling=true;
+ if(rolling)return; rolling=true; progress=0;
  cur=(cur+dir+DISHES.length)%DISHES.length;
  plateDish.classList.add('roll-out');
  setTimeout(()=>{
@@ -590,7 +596,16 @@ plateDish.addEventListener('click',()=>go(1));
 document.addEventListener('keydown',e=>{if(e.key==='ArrowRight')go(1);if(e.key==='ArrowLeft')go(-1);});
 plateStage.addEventListener('mouseenter',()=>hovering=true);
 plateStage.addEventListener('mouseleave',()=>hovering=false);
-setInterval(()=>{if(!hovering&&!rolling)go(1);},4500);
+let lastT=performance.now();
+(function tick(now){
+ const dt=now-lastT; lastT=now;
+ if(!hovering&&!rolling){
+  progress+=dt/4500;
+  if(progress>=1){progress=0;go(1);}
+ }
+ ringFill.style.strokeDashoffset=CIRC*(1-progress);
+ requestAnimationFrame(tick);
+})(lastT);
 let tx=null;
 plateStage.addEventListener('touchstart',e=>tx=e.touches[0].clientX,{passive:true});
 plateStage.addEventListener('touchend',e=>{if(tx===null)return;const dx=e.changedTouches[0].clientX-tx;tx=null;if(Math.abs(dx)>40)go(dx<0?1:-1);},{passive:true});
