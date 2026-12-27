@@ -209,6 +209,16 @@ header.scrolled .logo,header.scrolled .hours{box-shadow:0 10px 30px rgba(16,18,2
 .tabs button i{position:absolute;left:0;bottom:0;height:3px;background:var(--red);width:0;display:block}
 .cta,.bigBtn{will-change:transform}
 .split img.ph{will-change:transform,clip-path}
+
+/* Hero plate spin + dish switch inside the circle (approved sample) — UI unchanged */
+.dish{animation:plateSpin 36s linear infinite;will-change:transform;cursor:pointer}
+.stage:hover .dish:not(.roll-out):not(.roll-in){animation-play-state:paused}
+.dish.roll-out{animation:rollOut .45s ease-in forwards}
+.dish.roll-in{animation:rollIn .5s ease-out forwards}
+@keyframes plateSpin{to{transform:rotate(360deg)}}
+@keyframes rollOut{to{transform:translateX(-130%) rotate(-340deg);opacity:0}}
+@keyframes rollIn{from{transform:translateX(130%) rotate(340deg);opacity:0}to{transform:translateX(0) rotate(0);opacity:1}}
+@media(prefers-reduced-motion:reduce){.dish{animation:none}}
 </style></head><body><div id="loader"><div class="lring"></div><b>THE KLOVE</b></div><div id="progress"></div><div id="cursor"></div>
 
 <header><div class="wrap hbar">
@@ -232,7 +242,7 @@ header.scrolled .logo,header.scrolled .hours{box-shadow:0 10px 30px rgba(16,18,2
     <h2>Fine dining, banquets, a dance floor and private dining — one address in Jagamara.</h2>
     <a class="cta" href="https://wa.me/918118050960?text=Hi%20THE%20KLOVE%2C%20I%20want%20to%20book" target="_blank" rel="noopener"><span>BOOK A TABLE</span><em>+</em></a>
    </div>
-   <div class="stage"><div class="ring" id="ring"></div><img class="dish" id="heroDish" src="assets/biryani.jpg" alt="Biryani at THE KLOVE"></div>
+   <div class="stage"><div class="ring" id="ring"></div><img class="dish" id="heroDish" src="assets/plate-biryani.webp" alt="Biryani plate at THE KLOVE"></div>
    <div class="heroRight">
     <img src="assets/tandoori.jpg" alt="Tandoori starter at THE KLOVE">
     <p>We serve North Indian, Chinese &amp; biryani — every day, 11 to 11.</p>
@@ -488,7 +498,6 @@ if(window.gsap&&window.ScrollTrigger&&!reduced){
   .from('#giant',{yPercent:46,opacity:0,duration:1.1},'-=.6')
   .from('.svcStrip a',{y:26,opacity:0,duration:.65,stagger:.06},'-=.65');
  // hero idle + scroll scrub + mouse parallax
- gsap.to('#heroDish',{rotate:360,duration:90,ease:'none',repeat:-1});
  gsap.to('#ring',{rotate:'+=180',ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:1}});
  gsap.to('.stage',{y:110,scale:.9,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:1}});
  gsap.to('.heroLeft',{y:-70,opacity:.25,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:1}});
@@ -553,4 +562,37 @@ if(window.gsap&&window.ScrollTrigger&&!reduced){
    gsap.to(el,{x:(e.clientX-r.left-r.width/2)*.22,y:(e.clientY-r.top-r.height/2)*.3,duration:.4});});
   el.addEventListener('mouseleave',()=>gsap.to(el,{x:0,y:0,duration:.55,ease:'elastic.out(1,.45)'}));});
 }
+
+/* Hero plates: dishes roll in from the spin, same circle */
+(function(){
+const DISHES=[
+ {src:'assets/plate-biryani.webp',alt:'Biryani plate at THE KLOVE'},
+ {src:'assets/plate-paneer.webp',alt:'Paneer butter masala plate at THE KLOVE'},
+ {src:'assets/plate-noodles.webp',alt:'Hakka noodles plate at THE KLOVE'},
+ {src:'assets/plate-kulcha.webp',alt:'Masala kulcha plate at THE KLOVE'},
+ {src:'assets/plate-babycorn.webp',alt:'Chilli baby corn plate at THE KLOVE'}
+];
+DISHES.forEach(d=>{const i=new Image();i.src=d.src;});
+const plateStage=document.querySelector('.stage'),plateDish=document.getElementById('heroDish');
+let cur=0,rolling=false,wheelLock=0,hovering=false;
+function go(dir){
+ if(rolling)return; rolling=true;
+ cur=(cur+dir+DISHES.length)%DISHES.length;
+ plateDish.classList.add('roll-out');
+ setTimeout(()=>{
+  plateDish.src=DISHES[cur].src; plateDish.alt=DISHES[cur].alt;
+  plateDish.classList.remove('roll-out'); plateDish.classList.add('roll-in');
+  setTimeout(()=>{plateDish.classList.remove('roll-in');rolling=false;},520);
+ },460);
+}
+plateStage.addEventListener('wheel',e=>{e.preventDefault();const n=Date.now();if(n-wheelLock<900)return;wheelLock=n;go(e.deltaY>0?1:-1);},{passive:false});
+plateDish.addEventListener('click',()=>go(1));
+document.addEventListener('keydown',e=>{if(e.key==='ArrowRight')go(1);if(e.key==='ArrowLeft')go(-1);});
+plateStage.addEventListener('mouseenter',()=>hovering=true);
+plateStage.addEventListener('mouseleave',()=>hovering=false);
+setInterval(()=>{if(!hovering&&!rolling)go(1);},4500);
+let tx=null;
+plateStage.addEventListener('touchstart',e=>tx=e.touches[0].clientX,{passive:true});
+plateStage.addEventListener('touchend',e=>{if(tx===null)return;const dx=e.changedTouches[0].clientX-tx;tx=null;if(Math.abs(dx)>40)go(dx<0?1:-1);},{passive:true});
+})();
 </script></body></html>
