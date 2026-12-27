@@ -1,0 +1,87 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Klove — 3D Plate Sample</title>
+<meta property="og:title" content="The Klove — 3D Plate Sample">
+<meta property="og:image" content="https://m-arjun-same.github.io/the-klove-sample/assets/paneer.jpg">
+<link href="lib/fonts.css" rel="stylesheet">
+<style>
+*{margin:0;box-sizing:border-box}html,body{height:100%}
+body{background:#e7e5e0;color:#101214;font-family:Inter,system-ui,sans-serif;overflow:hidden;
+display:grid;place-items:center}
+body:before{content:"";position:fixed;width:118vmin;height:118vmin;left:50%;top:52%;
+transform:translate(-50%,-50%);border:1.5px dotted rgba(16,18,20,.55);border-radius:50%}
+header{position:fixed;top:22px;left:0;right:0;text-align:center;z-index:5;pointer-events:none}
+header h1{font-weight:680;letter-spacing:-.04em;text-transform:uppercase;font-size:clamp(28px,4.6vw,50px);line-height:1}
+header h1 i{color:#f13426;font-style:normal}
+header p{font-family:ui-monospace,monospace;font-size:11px;color:#6e6e6e;margin-top:7px;letter-spacing:.08em;text-transform:uppercase}
+.stage{position:relative;width:min(72vmin,560px);aspect-ratio:1;perspective:1100px;z-index:2}
+.orbit{position:absolute;inset:-7%;border:1.5px dotted rgba(16,18,20,.5);border-radius:50%;
+animation:spin 40s linear infinite}
+.orbit b{position:absolute;top:-9px;left:50%;font-size:18px;font-weight:400}
+@keyframes spin{to{transform:rotate(360deg)}}
+.plate3d{position:absolute;inset:0;transform-style:preserve-3d;will-change:transform;cursor:pointer}
+.shadow{position:absolute;left:9%;right:9%;bottom:-7%;height:11%;border-radius:50%;
+background:radial-gradient(ellipse,rgba(16,18,20,.42),transparent 68%);filter:blur(9px);
+transform:translateZ(-90px);transition:opacity .4s}
+.rim{position:absolute;inset:0;border-radius:50%;transform:translateZ(-16px);
+background:conic-gradient(from 210deg,#7a7d82,#e8e9ea,#5b5e63,#d7d8da,#83868c,#f2f2f3,#6d7076,#7a7d82);
+box-shadow:inset 0 0 0 2px rgba(16,18,20,.25)}
+.plate{position:absolute;inset:2.6%;border-radius:50%;overflow:hidden;transform:translateZ(0);
+box-shadow:inset 0 0 60px rgba(0,0,0,.28)}
+.plate img{width:100%;height:100%;object-fit:cover;display:block;transform:scale(1.04)}
+.depth{position:absolute;inset:2.6%;border-radius:50%;transform:translateZ(26px);pointer-events:none;
+background:radial-gradient(circle at var(--lx,35%) var(--ly,28%),rgba(255,255,255,.34),transparent 42%),
+radial-gradient(circle at 50% 88%,transparent 55%,rgba(0,0,0,.30))}
+.ring{position:absolute;inset:-1.6%;border-radius:50%;transform:translateZ(34px);pointer-events:none;
+border:9px solid #f13426;border-top-color:transparent;rotate:24deg}
+.steam{position:absolute;left:50%;top:6%;width:0;height:0;transform:translateZ(60px);pointer-events:none}
+.steam i{position:absolute;bottom:0;width:14px;height:74px;border-radius:50%;opacity:0;
+background:radial-gradient(ellipse,rgba(255,255,255,.85),transparent 70%);filter:blur(5px);
+animation:rise 2.8s ease-in infinite}
+.steam i:nth-child(1){left:-64px}.steam i:nth-child(2){left:-8px;animation-delay:.9s}
+.steam i:nth-child(3){left:50px;animation-delay:1.8s}
+@keyframes rise{0%{transform:translateY(14px) scale(.6);opacity:0}
+35%{opacity:.75}100%{transform:translateY(-92px) scale(1.35) translateX(12px);opacity:0}}
+.chip{position:absolute;z-index:4;background:#101214;color:#fff;font:600 12px Inter;letter-spacing:.05em;
+padding:10px 16px;border-radius:99px;transform:translateZ(70px);white-space:nowrap;
+box-shadow:0 14px 28px rgba(16,18,20,.3);opacity:0;transition:.45s cubic-bezier(.2,1.4,.4,1)}
+.chip.a{left:-6%;top:20%}.chip.b{right:-7%;top:58%;background:#f13426}
+.stage:hover .chip,.stage.touch .chip{opacity:1}
+.stage:hover .chip.a,.stage.touch .chip.a{transform:translateZ(70px) translate(-8px,-8px) rotate(-4deg)}
+.stage:hover .chip.b,.stage.touch .chip.b{transform:translateZ(70px) translate(8px,6px) rotate(3deg)}
+.caption{position:fixed;bottom:34px;left:0;right:0;text-align:center;z-index:5;pointer-events:none}
+.caption b{font:700 34px Caveat;display:block}
+.caption span{font-family:ui-monospace,monospace;font-size:10px;color:#6e6e6e;letter-spacing:.08em;text-transform:uppercase}
+@media(max-width:640px){.stage{width:80vw}.chip{font-size:11px;padding:9px 13px}.chip.a{left:1%}.chip.b{right:1%}
+.caption b{font-size:28px}header p{font-size:9.5px}}
+@media(prefers-reduced-motion:reduce){.orbit,.steam i{animation:none}}
+</style></head><body>
+<header><h1>THE KLOVE<i>.</i> PLATE</h1><p>hover / touch the plate — 3d asset sample</p></header>
+<div class="stage" id="stage">
+  <div class="orbit"><b>✦</b></div>
+  <div class="plate3d" id="plate3d">
+    <div class="shadow"></div><div class="rim"></div>
+    <div class="plate"><img src="assets/plate-tandoori.png" alt="Tandoori chicken plate"></div>
+    <div class="depth"></div><div class="ring"></div>
+    <div class="steam"><i></i><i></i><i></i></div>
+    <div class="chip a">01 · STARTERS</div>
+    <div class="chip b">₹279 · Tandoori Chicken</div>
+  </div>
+</div>
+<div class="caption"><b>smoke, char &amp; lemon</b><span>from the tandoor · the klove</span></div>
+<script src="lib/gsap.min.js"></script>
+<script>
+const stage=document.getElementById('stage'),p=document.getElementById('plate3d');
+gsap.to(p,{y:-12,duration:2.6,yoyo:true,repeat:-1,ease:'sine.inOut'});
+function tilt(cx,cy){
+  const r=stage.getBoundingClientRect();
+  const nx=(cx-r.left)/r.width-.5, ny=(cy-r.top)/r.height-.5;
+  gsap.to(p,{rotationY:nx*26,rotationX:-ny*22,scale:1.045,duration:.55,ease:'power2.out',overwrite:'auto'});
+  p.style.setProperty('--lx',(35+nx*55)+'%');
+  p.style.setProperty('--ly',(28+ny*55)+'%');
+}
+function rest(){gsap.to(p,{rotationY:0,rotationX:0,scale:1,duration:.9,ease:'elastic.out(1,.55)',overwrite:'auto'})}
+stage.addEventListener('pointermove',e=>tilt(e.clientX,e.clientY));
+stage.addEventListener('pointerleave',()=>{stage.classList.remove('touch');rest()});
+stage.addEventListener('pointerdown',e=>{stage.classList.add('touch');tilt(e.clientX,e.clientY)});
+stage.addEventListener('pointerup',()=>setTimeout(()=>{stage.classList.remove('touch');rest()},900));
+</script></body></html>
