@@ -7,6 +7,13 @@
 *{margin:0;box-sizing:border-box}html,body{height:100%;overflow:hidden}
 body{background:radial-gradient(120% 90% at 50% 38%,#fdf6e9 0%,#f6e8cf 55%,#ecd9b8 100%);color:#101214;font-family:Inter,system-ui,sans-serif}
 #orbit{position:fixed;left:50%;top:54%;transform:translate(-50%,-50%);border:1.5px dotted rgba(146,110,52,.65);border-radius:50%;pointer-events:none;z-index:0}
+#stack{position:fixed;left:50%;top:54%;transform:translate(-50%,-50%);border-radius:50%;pointer-events:none;z-index:0;
+background:radial-gradient(circle,#f7ecd7 0 58%,#efe0c6 59% 72%,#f9f1e0 73% 86%,#e9d8b8 87% 100%);
+box-shadow:0 40px 70px rgba(120,84,30,.32),inset 0 0 0 2px rgba(201,168,106,.55)}
+#redarc{position:fixed;left:50%;top:54%;transform:translate(-50%,-50%) rotate(-18deg);border-radius:50%;pointer-events:none;z-index:1;
+border:2px solid transparent;border-top-color:#d92323;border-right-color:#d92323}
+#redarc:before,#redarc:after{content:"";position:absolute;width:13px;height:13px;border-radius:50%;background:#d92323}
+#redarc:before{left:6%;top:12%}#redarc:after{right:-4px;top:56%}
 #thali{position:fixed;left:50%;top:54%;transform:translate(-50%,-50%);border-radius:50%;pointer-events:none;z-index:0;
 background:radial-gradient(ellipse at 50% 42%,#fffaf0 0%,#f3e3c2 68%,#dfc491 92%,#c9a86a 100%);
 box-shadow:0 34px 60px rgba(120,84,30,.35),inset 0 0 0 3px rgba(201,168,106,.8),inset 0 0 44px rgba(160,118,52,.35)}
@@ -27,11 +34,16 @@ radial-gradient(circle at 50% 90%,transparent 52%,rgba(60,32,4,.34))}
 border-radius:100% 4px 100% 4px;pointer-events:none;opacity:.9;animation:floaty 6s ease-in-out infinite}
 @media(prefers-reduced-motion:reduce){.corner,.leaf{animation:none}}
 #c{position:fixed;inset:0;touch-action:none;cursor:grab;z-index:1}#c:active{cursor:grabbing}
-header{position:fixed;top:12px;left:0;right:0;text-align:center;z-index:5;pointer-events:none}
-header h1{font-family:Fraunces,serif;font-weight:700;color:#3a2410;letter-spacing:-.04em;text-transform:uppercase;font-size:clamp(28px,4.6vw,50px);line-height:1}
+header{position:fixed;top:10px;z-index:5}
+.lotus{color:#d92323;font-size:30px;line-height:1}
+.brand{font:600 19px Inter;letter-spacing:.42em;color:#2b1a0c;margin-top:2px}
+.brandsub{font:500 10px Inter;letter-spacing:.34em;color:#6b4a26;margin-top:3px}
+.tagline{font:500 12px Inter;letter-spacing:.30em;color:#2b1a0c;margin-top:8px}
+header{position:fixed;top:10px;left:0;right:0;text-align:center;z-index:5;pointer-events:none}
+header h1{font-family:Fraunces,serif;font-weight:700;color:#2b1a0c;letter-spacing:-.01em;text-transform:uppercase;font-size:clamp(34px,9vw,54px);line-height:1.05;margin-top:10px}
 header h1 i{color:#f13426;font-style:normal}
 header p{font-family:ui-monospace,monospace;font-size:11px;color:#8a6a3b;margin-top:6px;letter-spacing:.08em;text-transform:uppercase}
-#tabs{position:fixed;top:96px;left:50%;transform:translateX(-50%);display:flex;gap:6px;z-index:6;width:min(820px,94vw)}
+#tabs{position:fixed;top:212px;left:50%;transform:translateX(-50%);display:flex;gap:6px;z-index:6;width:min(820px,94vw)}
 #tabs button{flex:1;border:1.5px solid #101214;cursor:pointer;border-radius:999px;padding:11px 6px;font:600 11px Inter;letter-spacing:.06em;color:#101214;background:transparent;transition:.25s}
 #tabs button.on{background:#101214;color:#fff;transform:translateY(-3px);box-shadow:0 10px 22px rgba(16,18,20,.3)}
 #tabs button:hover{background:#f13426;border-color:#f13426;color:#fff}
@@ -53,8 +65,8 @@ box-shadow:0 22px 34px rgba(16,18,20,.35),inset 0 0 0 2px rgba(16,18,20,.25)}
 #plate3d .shine{position:absolute;inset:2.6%;border-radius:50%;transform:translateZ(20px);pointer-events:none;
 background:radial-gradient(circle at var(--lx,35%) var(--ly,28%),rgba(255,255,255,.34),transparent 42%),
 radial-gradient(circle at 50% 88%,transparent 55%,rgba(0,0,0,.30))}
-#plate3d .pring{position:absolute;inset:-1.6%;border-radius:50%;transform:translateZ(26px);pointer-events:none;
-border:6px solid #f13426;border-top-color:transparent;rotate:24deg}
+#plate3d .pring{position:absolute;inset:-1.2%;border-radius:50%;transform:translateZ(26px);pointer-events:none;
+border:3px solid rgba(146,110,52,.85)}
 #plate3d .steam{position:absolute;left:50%;top:4%;transform:translateZ(44px);pointer-events:none}
 #plate3d .steam i{position:absolute;bottom:0;width:11px;height:56px;border-radius:50%;opacity:0;
 background:radial-gradient(ellipse,rgba(255,255,255,.85),transparent 70%);filter:blur(4px);
@@ -73,25 +85,32 @@ opacity:0;transition:.4s cubic-bezier(.2,1.4,.4,1)}
 .corner.tr{width:27vmin;height:27vmin;right:-12vmin;top:-9vmin}
 .corner.bl{width:20vmin;height:20vmin;left:-8vmin;bottom:12vmin}
 .corner.br{width:29vmin;height:29vmin;right:-13vmin;bottom:-8vmin}
-header{top:8px}header h1{font-size:28px}header p{font-size:9.5px;white-space:nowrap}
-#tabs{top:76px;width:94vw;gap:5px}#tabs button{padding:9px 2px;font-size:12px}#tabs button span{display:none}
+header{top:6px}header h1{font-size:37px}header p{font-size:10px;white-space:nowrap}
+.brand{font-size:16px}.lotus{font-size:24px}
+#tabs{top:204px;width:94vw;gap:5px}#tabs button{padding:9px 2px;font-size:12px}#tabs button span{display:none}
 #tools{left:50%;top:auto;bottom:10px;transform:translateX(-50%);flex-direction:row;padding:5px 8px;max-width:96vw}
-#tools hr{display:none}#tools button{padding:8px 10px;font-size:12px}
+#tools hr{display:none}#tools button{padding:8px 10px;font-size:12px}#tools button+button{border-left:1px solid rgba(255,255,255,.25);border-radius:0}
 #wa{right:12px;bottom:60px;padding:11px 16px;font-size:13px}
 #home{left:12px;bottom:60px;padding:11px 14px;font-size:13px}}
 @media(prefers-reduced-motion:reduce){#plate3d .steam i{animation:none}}
 </style></head><body>
 <div id="load">opening the menu…</div>
-<header><h1>THE KLOVE<i>.</i> MENU</h1><p id="hint">drag the cover to open</p></header>
+<header>
+<div class="lotus">❦</div>
+<div class="brand">THE KLOVE</div>
+<div class="brandsub">— RESTAURANT &amp; BANQUET —</div>
+<h1>THE KLOVE<i>.</i> MENU</h1>
+<div class="tagline">— A TASTE OF SOMETHING DIFFERENT —</div>
+<p id="hint">drag the cover to open</p></header>
 <div id="tabs"></div>
 <nav id="tools"><button id="t-turn">turn</button><button id="t-orbit">orbit</button><hr>
 <button id="t-front">front</button><button id="t-fan">fan</button><button id="t-close">close</button></nav>
-<div id="orbit"></div><div id="thali"></div>
+<div id="orbit"></div><div id="stack"></div><div id="thali"></div><div id="redarc"></div>
 <div class="corner tl"><div class="cin"><img src="assets/paneer.jpg" alt=""><div class="cshine"></div></div></div>
 <div class="corner tr"><div class="cin"><img src="assets/kulcha.jpg" alt=""><div class="cshine"></div></div></div>
 <div class="corner bl"><div class="cin"><img src="assets/lassi.jpg" alt=""><div class="cshine"></div></div></div>
 <div class="corner br"><div class="cin"><img src="assets/dal.jpg" alt=""><div class="cshine"></div></div></div>
-<div class="leaf" style="right:16%;top:15%;rotate:-32deg"></div>
+<div class="leaf" style="right:7%;top:26%;rotate:-32deg"></div>
 <div class="leaf" style="left:4%;bottom:31%;rotate:24deg;animation-delay:-3s"></div>
 <canvas id="c"></canvas>
 <div id="plate3d"><div class="inner" id="plateInner">
@@ -100,7 +119,7 @@ header{top:8px}header h1{font-size:28px}header p{font-size:9.5px;white-space:now
 <div class="steam"><i></i><i></i><i></i></div>
 <div class="pchip" id="plateChip"></div></div></div>
 <a id="home" href="index.html">← THE KLOVE Home</a>
-<a id="wa" href="https://wa.me/918118050960?text=Hello%20The%20Klove%2C%20I%20want%20to%20book%20a%20table" target="_blank" rel="noopener">Book on WhatsApp</a>
+<a id="wa" href="https://wa.me/918118050960?text=Hello%20The%20Klove%2C%20I%20want%20to%20book%20a%20table" target="_blank" rel="noopener">✆ Book on WhatsApp</a>
 <script src="lib/gsap.min.js"></script>
 <script type="importmap">{"imports":{"three":"./lib/three.module.js"}}</script>
 <script type="module">
@@ -208,24 +227,30 @@ function coverHalf(left){
 }
 function photoHalf(cat,i,img){
   const[c,x]=cv();paper(x,cat,true);const cx=HW/2;x.textAlign='center';
+  x.strokeStyle='#d92323';x.lineWidth=7;x.beginPath();x.arc(HW,512,486,Math.PI-.62,Math.PI+.5);x.stroke();
+  x.strokeStyle='#e07b2a';x.lineWidth=5;
+  [[70,470],[52,512],[70,554]].forEach(([lx,ly])=>{x.beginPath();x.moveTo(lx,ly);x.lineTo(lx+30,ly-14);x.stroke()});
   pill(x,cat.kicker,cx,168,cat.accent);
-  x.fillStyle='#101214';x.font='700 54px Fraunces';
+  x.fillStyle='#2b1a0c';x.font='italic 700 56px Fraunces';
   const words=cat.title.split(' ');
   if(words.length>2){x.fillText(words.slice(0,-1).join(' '),cx,262);x.fillText(words.at(-1),cx,326)}
   else x.fillText(cat.title,cx,290);
   /* no photo under the 3D plate — the plate asset stands alone */
-  x.fillStyle='#101214';x.font='700 42px Caveat';wrapC(x,cat.caption,cx,838,336,46);
+  x.strokeStyle='#d92323';x.lineWidth=5;x.beginPath();
+  x.moveTo(cx-90,352);x.quadraticCurveTo(cx,368,cx+90,352);x.stroke();
+  x.fillStyle='#2b1a0c';x.font='600 36px Inter';wrapC(x,cat.caption,cx,838,336,46);
   x.fillStyle='#6e6e6e';x.font='500 22px Inter';x.fillText('0'+(i+1)+' — THE KLOVE',cx,922);
   return c;
 }
 function itemsHalf(cat,i){
-  const[c,x]=cv();paper(x,cat,false);const cx=HW/2;x.textAlign='center';
+  const[c,x]=cv();paper(x,cat,false);
+  x.strokeStyle='#d92323';x.lineWidth=7;x.beginPath();x.arc(0,512,486,-.5,.62);x.stroke();const cx=HW/2;x.textAlign='center';
   pill(x,'THE MENU',cx,168,'#101214');
   let y=262;
   for(const[name,sub,price]of cat.items){
     const dy=(y-512)/512, half=Math.sqrt(Math.max(1-dy*dy,0))*512;
     const right=Math.min(half-34,478);
-    x.textAlign='left';x.fillStyle='#101214';x.font='600 31px Fraunces';
+    x.textAlign='left';x.fillStyle='#2b1a0c';x.font='600 29px Inter';
     x.fillText(name,44,y,Math.max(right-168,170));
     x.textAlign='right';
     if(price==='popular'){
@@ -338,8 +363,8 @@ const orbitEl=document.getElementById('orbit');
 function resize(){
   const w=innerWidth,h=innerHeight;renderer.setSize(w,h);
   camera.aspect=w/h;
-  const mob=w<640, centerY=mob?.545:.535;
-  const dia=Math.min(w*.98,h-(mob?252:210));  /* big circle only */
+  const mob=w<640, centerY=mob?.60:.56;
+  const dia=Math.min(w*.96,h-(mob?372:330));  /* big circle only */
   const visW=(2*R)*w/dia;
   camera.position.z=visW/(2*Math.tan(37*Math.PI/360)*(w/h));
   const visH=2*camera.position.z*Math.tan(37*Math.PI/360);
@@ -348,6 +373,9 @@ function resize(){
   orbitEl.style.top=(centerY*100)+'%';
   const th=document.getElementById('thali');
   th.style.width=th.style.height=(dia+22)+'px';th.style.top=(centerY*100)+'%';
+  const st=document.getElementById('stack'),ra=document.getElementById('redarc');
+  st.style.width=st.style.height=(dia+86)+'px';st.style.top=(centerY*100)+'%';
+  ra.style.width=ra.style.height=(dia+72)+'px';ra.style.top=(centerY*100)+'%';
   camera.updateProjectionMatrix();
 }
 addEventListener('resize',resize);resize();
