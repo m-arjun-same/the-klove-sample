@@ -1,0 +1,282 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Klove — Menu</title><meta name="description" content="The Klove fine dine restaurant, Jagamara Bhubaneswar — open the chef's binder menu in 3D.">
+<meta property="og:title" content="The Klove — Menu"><meta property="og:description" content="North Indian · Chinese · Biryani. Jagamara, Bhubaneswar.">
+<meta property="og:image" content="https://m-arjun-same.github.io/the-klove-menu/assets/paneer.jpg"><meta name="twitter:card" content="summary_large_image">
+<link href="lib/fonts.css" rel="stylesheet">
+<style>
+*{margin:0;box-sizing:border-box}html,body{height:100%;overflow:hidden}
+body{background:radial-gradient(120% 90% at 50% 28%,#17503c 0%,#0d2f24 52%,#071a13 100%);color:#f3e5cf;font-family:Inter,sans-serif}
+body:before{content:"";position:fixed;inset:0;background:radial-gradient(55% 42% at 50% 56%,rgba(255,176,66,.30),transparent 70%);pointer-events:none}
+#c{position:fixed;inset:0;touch-action:none;cursor:grab}#c:active{cursor:grabbing}
+header{position:fixed;top:16px;left:0;right:0;text-align:center;z-index:5;pointer-events:none}
+header h1{font-family:Fraunces,serif;font-style:italic;font-weight:500;font-size:clamp(19px,2.4vw,27px)}
+header p{font-size:10px;opacity:.65;margin-top:3px;letter-spacing:.16em;text-transform:uppercase}
+#tabs{position:fixed;top:78px;left:50%;transform:translateX(-50%);display:flex;gap:6px;z-index:6;width:min(820px,94vw)}
+#tabs button{flex:1;border:0;cursor:pointer;border-radius:12px 12px 4px 4px;padding:13px 6px 16px;font-size:14px;font:600 11px Inter;letter-spacing:.08em;color:#3a2410;opacity:.75;transition:.25s}
+#tabs button.on{opacity:1;transform:translateY(-3px);box-shadow:0 6px 14px rgba(0,0,0,.4)}
+#tabs button:nth-child(1){background:#e8d9ae}#tabs button:nth-child(2){background:#e5b84e}#tabs button:nth-child(3){background:#d99a4e}
+#tabs button:nth-child(4){background:#c9503c;color:#ffe9d6}#tabs button:nth-child(5){background:#efe3c8}
+#tools{position:fixed;left:16px;top:50%;transform:translateY(-50%);z-index:6;display:flex;flex-direction:column;gap:2px;border:1px solid rgba(243,229,207,.28);border-radius:99px;padding:14px 6px;background:rgba(20,10,3,.45);backdrop-filter:blur(6px)}
+#tools button{background:none;border:0;color:#f3e5cf;font:500 11px Inter;padding:7px 10px;border-radius:99px;cursor:pointer;opacity:.75}
+#tools button:hover,#tools button.on{opacity:1;background:rgba(243,229,207,.14)}
+#tools hr{border:0;border-top:1px solid rgba(243,229,207,.2);margin:5px 8px}
+#wa{position:fixed;right:18px;bottom:18px;z-index:6;background:#1e7a46;color:#fff;text-decoration:none;font-weight:600;font-size:13px;padding:12px 18px;border-radius:99px;box-shadow:0 10px 24px rgba(0,0,0,.45)}
+footer{position:fixed;left:18px;bottom:14px;font-size:10px;opacity:.55;z-index:5}
+#load{position:fixed;inset:0;display:grid;place-items:center;z-index:9;font-family:Fraunces,serif;font-style:italic;font-size:20px;background:#1c0d04;transition:opacity .6s}
+@media(max-width:640px){#tools{left:50%;top:auto;bottom:12px;transform:translateX(-50%);flex-direction:row;padding:5px 8px}#tools hr{display:none}
+#wa{right:12px;bottom:64px;padding:10px 14px}footer{display:none}#tabs{top:66px}#tabs button{padding:5px 9px}}
+</style></head><body>
+<div id="load">opening the binder…</div>
+<header><h1>The Klove</h1><p id="hint">drag the cover to open</p></header>
+<div id="tabs"></div>
+<nav id="tools"><button id="t-turn">turn</button><button id="t-orbit">orbit</button><hr>
+<button id="t-front">front</button><button id="t-fan">fan</button><button id="t-close">close</button></nav>
+<canvas id="c"></canvas>
+<a id="wa" href="https://wa.me/918118050960?text=Hello%20The%20Klove%2C%20I%20want%20to%20book%20a%20table" target="_blank" rel="noopener">Book on WhatsApp</a>
+<footer>Sample menu · prices from public listings, to confirm · +91 81180 50960</footer>
+<script src="lib/gsap.min.js"></script>
+<script type="importmap">{"imports":{"three":"./lib/three.module.js"}}</script>
+<script type="module">
+import * as THREE from 'three';
+gsap.ticker.lagSmoothing(0);
+const TH=[['#ffe3ae','#ffb84d','#c2410c'],['#dcf2c4','#9ed67e','#2f6b1e'],['#ffedb3','#ffc93e','#8f5c04'],['#ffd9c9','#ff9d76','#b32d12'],['#f9dcf0','#eda9d4','#8e2a63']];
+const P=[
+{k:"01 · STARTERS",t:"From the\ntandoor",img:"assets/tandoori.jpg",cap:"smoke, char & lemon",stamp:"FRESH FROM\nTHE TANDOOR",
+ items:[["Hara Bhara Kabab","spinach patty, nuts & veg","₹229"],["Malai Paneer Tikka","cream & mild spices","₹259"],["Punjabi Paneer Tikka","char-grilled, spicy","₹259"],["Nutty Malai Chicken","cardamom cream","₹279"],["Tandoori Chicken","","₹279"],["Pahadi Chicken","","₹279"]],
+ note:"chef's note — starters are what regulars praise most. Ask for the no-onion, no-garlic menu too."},
+{k:"02 · NORTH INDIAN",t:"Klove\nclassics",img:"assets/paneer.jpg",cap:"paneer butter masala",stamp:"HOUSE\nFAVOURITE",
+ items:[["Paneer Butter Masala","the one everyone orders","popular"],["Klove Special Paneer Mushroom","house special","popular"],["Balti Chicken Methiwala","","₹280"],["Hariyali Machli Tikka","","₹319"],["Fish Ajwain Tikka","","₹319"],["Prawns Jhinga Kali Mirch","","₹349"]],
+ note:"mutton rogan josh — chef's special, slow-cooked with Kashmiri spices."},
+{k:"03 · BIRYANI",t:"Handi\nbiryani",img:"assets/biryani.jpg",cap:"sealed, steamed, opened at table",stamp:"DUM\nCOOKED",
+ items:[["Mutton Biryani","","₹320"],["Egg Biryani","","₹200"],["Chicken Biryani","","popular"],["Veg Biryani","","popular"],["Raita","mixed veg / boondi / pineapple","₹55"]],
+ note:"family table? Biryani + raita + masala kulcha is the Klove weekend order."},
+{k:"04 · CHINESE",t:"Wok &\nchilli",img:"assets/noodles.jpg",cap:"hakka noodles, wok-tossed",stamp:"WOK\nTOSSED",
+ items:[["Chilli Baby Corn","guest favourite","popular"],["Mushroom 65","","popular"],["Hakka Noodles","must-try","popular"],["Mixed Fried Rice","","popular"],["Lemon Chicken","must-try","popular"],["Soups","manchow · hot & sour · sweet corn","popular"]],
+ note:"also on the pass — Sichuan & Indo-Chinese specials, ask your server."},
+{k:"05 · BREADS & PARTIES",t:"Breads,\nthen dance",img:"assets/kulcha.jpg",cap:"masala kulcha, straight out",stamp:"BOOK\nTHE HALL",
+ items:[["Masala Kulcha","guest favourite","popular"],["Butter Naan","","popular"],["Lachha Paratha","","popular"],["Tandoori Roti","","popular"]],
+ note:"celebrating? Banquet hall 120 seated / 200 floating, dance floor & private dining 20–120. Birthday, engagement, kitty, team outing — one perfect destination."}];
+/* ---------- page textures drawn on canvas ---------- */
+const CW=1024,CH=1400;
+function cv(){const c=document.createElement('canvas');c.width=CW;c.height=CH;return[c,c.getContext('2d')]}
+function paper(x,flip,th){const g=x.createLinearGradient(flip?CW:0,0,flip?0:CW,CH);
+ g.addColorStop(0,th?th[1]:'#e9d3a4');g.addColorStop(.5,th?th[0]:'#f6ead0');g.addColorStop(1,th?th[1]:'#f1dfba');
+ x.fillStyle=g;x.fillRect(0,0,CW,CH);
+ x.strokeStyle='rgba(140,90,40,.09)';x.lineWidth=2;
+ for(let y=90;y<CH;y+=56){x.beginPath();x.moveTo(0,y);x.lineTo(CW,y);x.stroke()}
+ const s=x.createLinearGradient(flip?CW:0,0,flip?CW-150:150,0);
+ s.addColorStop(0,'rgba(90,50,15,.38)');s.addColorStop(1,'rgba(90,50,15,0)');
+ x.fillStyle=s;x.fillRect(flip?CW-150:0,0,150,CH);
+ x.fillStyle='rgba(90,50,15,.5)';
+ for(let i=0;i<6;i++){x.beginPath();x.arc(flip?CW-34:34,150+i*220,17,0,7);x.fill()}}
+function wrap(x,text,px,py,maxW,lh){const words=text.split(' ');let line='',y=py;
+ for(const w of words){if(x.measureText(line+w).width>maxW&&line){x.fillText(line,px,y);line='';y+=lh}line+=w+' '}
+ x.fillText(line,px,y);return y}
+function leftTex(p,i,img){const[c,x]=cv();const th=TH[i];paper(x,true,th);
+ x.fillStyle=th[2];x.beginPath();x.roundRect(78,58,430,58,29);x.fill();x.fillStyle='#fff6df';x.font='600 30px Inter';x.fillText(p.k,108,98);
+ x.fillStyle='#43260d';x.font='700 84px Fraunces';
+ x.fillText(p.t.replace('\n',' '),80,232);
+ x.save();x.translate(CW/2,730);x.rotate(-.035);
+ x.shadowColor='rgba(80,45,10,.4)';x.shadowBlur=34;x.shadowOffsetY=16;
+ x.fillStyle='#fffdf6';x.fillRect(-420,-350,840,740);x.shadowColor='transparent';
+ const iw=img.width,ih=img.height,sc=Math.max(804/iw,600/ih);
+ x.save();x.beginPath();x.rect(-402,-332,804,600);x.clip();
+ x.drawImage(img,-iw*sc/2,-332-(ih*sc-600)/2,iw*sc,ih*sc);x.restore();
+ x.fillStyle=th[2];x.globalAlpha=.85;x.fillRect(-110,-356,220,44);x.globalAlpha=1;
+ x.fillStyle='#5b3a17';x.font='700 52px Caveat';x.textAlign='center';x.fillText(p.cap,0,344);x.restore();
+ x.save();x.translate(790,1160);x.rotate(.09);x.shadowColor='rgba(80,45,10,.35)';x.shadowBlur=24;x.shadowOffsetY=12;
+ x.fillStyle='#fffdf6';x.fillRect(-150,-120,300,270);x.shadowColor='transparent';
+ x.save();x.beginPath();x.rect(-136,-106,272,190);x.clip();
+ const sc2=Math.max(272/img.width,190/img.height);x.drawImage(img,-img.width*sc2/2,-106-(img.height*sc2-190)/2,img.width*sc2,img.height*sc2);x.restore();
+ x.fillStyle=th[2];x.globalAlpha=.85;x.fillRect(-70,-140,140,34);x.globalAlpha=1;
+ x.fillStyle='#5b3a17';x.font='700 40px Caveat';x.textAlign='center';x.fillText('klove special',0,132);x.restore();
+ x.save();x.translate(150,1180);x.rotate(-.12);x.fillStyle=th[2];x.beginPath();x.arc(0,0,72,0,7);x.fill();
+ x.fillStyle='#fff6df';x.font='700 44px Caveat';x.textAlign='center';x.fillText('yum!',0,16);x.restore();
+ x.save();x.translate(806,1210);x.rotate(-.18);x.strokeStyle=th[2];x.lineWidth=5;
+ x.beginPath();x.arc(0,0,104,0,7);x.stroke();x.fillStyle=th[2];x.font='600 27px Inter';x.textAlign='center';
+ p.stamp.split('\n').forEach((l,j)=>x.fillText(l,0,-8+j*36));x.restore();
+ x.textAlign='left';x.fillStyle='#9a6a2f';x.font='500 26px Inter';x.fillText('0'+(i+1)+' — THE KLOVE',84,CH-56);
+ return c}
+function rightTex(p,i){const[c,x]=cv();const th=TH[i];paper(x,false,th);
+ x.fillStyle=th[2];x.beginPath();x.roundRect(78,58,300,58,29);x.fill();x.fillStyle='#fff6df';x.font='600 30px Inter';x.fillText('THE MENU',108,98);
+ let y=222;
+ for(const[name,sub,pr]of p.items){
+  x.fillStyle='#3d2410';x.font='600 52px Fraunces';
+  const nw=Math.min(x.measureText(name).width,640);
+  wrap(x,name,84,y,640,54);
+  const lines=Math.ceil(x.measureText(name).width/640);
+  x.fillStyle=th[2];x.font='700 44px Inter';x.textAlign='right';
+  if(pr==='popular'){x.fillStyle=th[2];const w=168;
+   x.beginPath();x.roundRect(CW-84-w,y-40,w,50,25);x.fill();
+   x.fillStyle='#ffe9d6';x.font='600 25px Inter';x.fillText('POPULAR',CW-108,y-6)}
+  else x.fillText(pr,CW-84,y);
+  x.textAlign='left';y+=(lines-1)*54;
+  if(sub){x.fillStyle='#8a6435';x.font='400 30px Inter';x.fillText(sub,84,y+42);y+=42}
+  x.strokeStyle='rgba(122,74,28,.3)';x.setLineDash([3,9]);x.lineWidth=3;
+  x.beginPath();x.moveTo(84,y+30);x.lineTo(CW-84,y+30);x.stroke();x.setLineDash([]);y+=104}
+ x.save();x.translate(CW/2,Math.min(y+120,1160));x.rotate(-.014);
+ x.shadowColor='rgba(80,45,10,.3)';x.shadowBlur=22;x.shadowOffsetY=10;
+ x.fillStyle='#fffdf4';x.fillRect(-420,-96,840,220);x.shadowColor='transparent';
+ x.strokeStyle=th[2];x.lineWidth=5;x.strokeRect(-420,-96,840,220);
+ x.fillStyle='#5b3a17';x.font='500 34px Inter';wrap(x,p.note,-384,-34,768,46);x.restore();
+ x.save();x.translate(880,1280);x.rotate(.1);x.fillStyle=th[2];x.globalAlpha=.85;x.fillRect(-120,-22,240,44);x.globalAlpha=1;
+ x.fillStyle='#fff6df';x.font='700 38px Caveat';x.textAlign='center';x.fillText('order more!',0,14);x.restore();
+ x.fillStyle='#9a6a2f';x.font='500 26px Inter';x.textAlign='right';
+ x.fillText('0'+(i+1)+' / 05',CW-84,CH-56);return c}
+function coverTex(){const[c,x]=cv();
+ const g=x.createLinearGradient(0,0,CW,CH);g.addColorStop(0,'#a8321f');g.addColorStop(.5,'#7c2413');g.addColorStop(1,'#4a1408');
+ x.fillStyle=g;x.fillRect(0,0,CW,CH);
+ for(let i=0;i<2600;i++){x.fillStyle=`rgba(${Math.random()<.5?0:255},${Math.random()<.5?0:190},120,${Math.random()*.05})`;
+  x.fillRect(Math.random()*CW,Math.random()*CH,3,3)}
+ x.strokeStyle='rgba(255,196,64,.75)';x.lineWidth=4;x.strokeRect(36,36,CW-72,CH-72);
+ x.save();x.translate(90,250);x.rotate(.42);x.lineWidth=7;
+ for(let i=0;i<46;i++){x.strokeStyle=i%2?'#c93b2a':'#e8e0cc';x.beginPath();x.moveTo(i*22,0);x.lineTo(i*22+22,0);x.stroke()}x.restore();
+ for(const[ex,ey]of[[90,250],[936,660]]){x.fillStyle='#3a1c08';x.beginPath();x.arc(ex,ey,26,0,7);x.fill();
+  x.strokeStyle='#c9c0ae';x.lineWidth=10;x.stroke()}
+ for(const[rx,ry]of[[64,64],[CW-64,64],[64,CH-64],[CW-64,CH-64]]){
+  const rg=x.createRadialGradient(rx-6,ry-6,2,rx,ry,20);rg.addColorStop(0,'#fff3d6');rg.addColorStop(1,'#8d8271');
+  x.fillStyle=rg;x.beginPath();x.arc(rx,ry,19,0,7);x.fill()}
+ x.fillStyle='#ffd968';x.shadowColor='rgba(0,0,0,.5)';x.shadowBlur=24;x.shadowOffsetY=10;
+ x.fillRect(96,CH-360,560,190);x.shadowColor='transparent';
+ x.fillStyle='#43260d';x.font='700 74px Fraunces';x.fillText('THE KLOVE',140,CH-262);
+ x.fillStyle='#8a5a24';x.font='600 30px Inter';x.fillText('F I N E   D I N E   ·   J A G A M A R A',142,CH-206);
+ return c}
+function welcomeTex(){const[c,x]=cv();paper(x,true);
+ x.fillStyle='#9a6a2f';x.font='600 30px Inter';x.fillText('WELCOME IN',84,130);
+ x.fillStyle='#43260d';x.font='700 104px Fraunces';
+ x.fillText('Good food',80,280);x.fillText('is good',80,392);x.fillText('mood.',80,504);
+ x.fillStyle='#7a4a1c';x.font='700 58px Caveat';
+ x.fillText('north indian · chinese · biryani',84,640);
+ x.fillText('banquet · dance floor · private dining',84,716);
+ x.fillStyle='#5b3a17';x.font='400 36px Inter';
+ ['2nd Floor, Mallick Complex,','Jagamara Road, Khandagiri,','Bhubaneswar 751030','','Open daily 11 AM – 11 PM','+91 81180 50960']
+ .forEach((l,j)=>x.fillText(l,84,860+j*54));return c}
+function backTex(){const[c,x]=cv();paper(x,false);
+ x.fillStyle='#43260d';x.font='700 92px Fraunces';x.textAlign='center';
+ x.fillText('Your table',CW/2,470);x.fillText('is waiting.',CW/2,580);
+ x.fillStyle='#7a4a1c';x.font='700 60px Caveat';
+ x.fillText('book a table, a hall, a celebration',CW/2,700);
+ x.fillStyle='#1e7a46';x.beginPath();x.roundRect(CW/2-280,790,560,104,52);x.fill();
+ x.fillStyle='#fff';x.font='600 40px Inter';x.fillText('WhatsApp 81180 50960',CW/2,856);
+ x.fillStyle='#8a6435';x.font='400 32px Inter';
+ x.fillText('info@theklove.in · theklove.in',CW/2,1000);return c}
+/* ---------- three scene ---------- */
+const canvas=document.getElementById('c');
+const renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+const scene=new THREE.Scene();
+const camera=new THREE.PerspectiveCamera(37,1,.1,60);camera.position.set(0,.35,10.4);
+scene.add(new THREE.AmbientLight(0xfff1d6,1.25));
+const key=new THREE.DirectionalLight(0xffe2b0,2.7);key.position.set(4,6,7);
+key.castShadow=true;key.shadow.mapSize.set(2048,2048);scene.add(key);
+const rim=new THREE.PointLight(0xff8a3d,42,30);rim.position.set(-6,2,4);scene.add(rim);
+const wall=new THREE.Mesh(new THREE.PlaneGeometry(40,24),new THREE.ShadowMaterial({opacity:.17}));
+wall.position.z=-1.5;wall.receiveShadow=true;scene.add(wall);
+const book=new THREE.Group();scene.add(book);
+book.rotation.x=-.045;
+const W=2.35,H=3.22,SEG=36;
+const board=new THREE.Mesh(new THREE.BoxGeometry(W+.14,H+.14,.09),
+ new THREE.MeshStandardMaterial({color:0x6e1d0e,roughness:.75}));
+board.position.set(W/2,0,-.16);board.castShadow=board.receiveShadow=true;book.add(board);
+const boardL=board.clone();boardL.position.x=-W/2;boardL.visible=false;book.add(boardL);
+for(let i=0;i<6;i++){const r=new THREE.Mesh(new THREE.TorusGeometry(.155,.03,14,36),
+ new THREE.MeshStandardMaterial({color:0xcac0ac,metalness:.92,roughness:.28}));
+ r.position.set(.05,1.28-i*.515,.34);r.rotation.y=Math.PI/2;r.castShadow=true;book.add(r)}
+function tex(c,mirror){const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;
+ t.anisotropy=8;if(mirror){t.wrapS=THREE.RepeatWrapping;t.repeat.x=-1}return t}
+const sheets=[];
+function makeSheet(frontC,backC,z){
+ const geo=new THREE.PlaneGeometry(W,H,SEG,1);geo.translate(W/2,0,0);
+ const base=geo.attributes.position.array.slice();
+ const f=new THREE.Mesh(geo,new THREE.MeshStandardMaterial({map:tex(frontC),emissive:0xffffff,emissiveMap:tex(frontC),emissiveIntensity:.55,roughness:.88,side:THREE.FrontSide}));
+ const b=new THREE.Mesh(geo,new THREE.MeshStandardMaterial({map:tex(backC,true),emissive:0xffffff,emissiveMap:tex(backC,true),emissiveIntensity:.55,roughness:.88,side:THREE.BackSide}));
+ f.castShadow=b.castShadow=true;f.receiveShadow=b.receiveShadow=true;
+ const g=new THREE.Group();g.add(f,b);g.position.z=z;book.add(g);
+ const s={g,geo,base,angle:0,bend:0,i:sheets.length};sheets.push(s);return s}
+function bendSheet(s){
+ const pos=s.geo.attributes.position,ds=W/SEG;
+ for(let i=0;i<pos.count;i++){
+  const ox=s.base[i*3],oy=s.base[i*3+1],u=ox/W;
+  let px=0,pz=0;const steps=Math.round(u*SEG);
+  for(let j=0;j<steps;j++){const uu=(j+.5)/SEG;
+   const phi=s.angle+s.bend*Math.sin(Math.PI*uu);
+   px+=Math.cos(phi)*ds;pz+=-Math.sin(phi)*ds}
+  pos.setXYZ(i,px,oy,pz+Math.sin(Math.PI*u)*Math.abs(s.bend)*.14)}
+ pos.needsUpdate=true;s.geo.computeVertexNormals()}
+/* ---------- build after fonts + photos ---------- */
+const loadImg=src=>new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.src=src});
+let cur=0,opened=false,busy=false,orbit=false,fanned=false;
+const hint=document.getElementById('hint');
+const tabsEl=document.getElementById('tabs');
+tabsEl.innerHTML=P.map((p,i)=>`<button data-i="${i}">0${i+1}</button>`).join('');
+function markTabs(){tabsEl.querySelectorAll('button').forEach((b,j)=>b.classList.toggle('on',opened&&j===cur))}
+Promise.all([document.fonts.ready,...P.map(p=>loadImg(p.img))]).then(([, ...imgs])=>{
+ makeSheet(coverTex(),welcomeTex(),.30);
+ P.forEach((p,i)=>makeSheet(rightTex(p,i),
+   i<P.length-1?leftTex(P[i+1],i+1,imgs[i+1]):backTex(),.24-i*.045));
+ /* first left page rides on cover back slot: swap sheet0 back to left page 1 */
+ const ct=tex(leftTex(P[0],0,imgs[0]),true);sheets[0].g.children[1].material.map=ct;sheets[0].g.children[1].material.emissiveMap=ct;
+ sheets.forEach(bendSheet);
+ book.position.x=-W/2;
+ const l=document.getElementById('load');l.style.opacity=0;setTimeout(()=>l.remove(),650);
+ resize();markTabs();
+});
+function resize(){const w=innerWidth,h=innerHeight;renderer.setSize(w,h);
+ camera.aspect=w/h;camera.position.z=w<h?12.8:6.15;camera.updateProjectionMatrix()}
+addEventListener('resize',resize);resize();
+/* ---------- motion ---------- */
+function animateSheet(s,to,dur=1.25,onDone){
+ const from=s.angle,proxy={t:0};
+ gsap.to(proxy,{t:1,duration:dur,ease:'power2.inOut',onUpdate(){
+   const t=proxy.t;s.angle=from+(to-from)*t;
+   s.bend=Math.sin(Math.PI*t)*-.85*Math.sign(to-from||1);s.g.position.z=s.angle<-Math.PI/2?.04+s.i*.025:.32-s.i*.045;
+   bendSheet(s)},onComplete(){s.bend=0;bendSheet(s);onDone&&onDone()}})}
+function openBook(done){if(opened){done&&done();return}opened=true;busy=true;
+ hint.textContent='drag a page to turn · drag outside to orbit';
+ boardL.visible=true;gsap.to(book.position,{x:0,duration:1.25,ease:'power2.inOut'});
+ animateSheet(sheets[0],-Math.PI,1.25,()=>{busy=false;markTabs();done&&done()})}
+function turn(dir){if(!opened){openBook();return}
+ const n=cur+dir;if(busy||n<0||n>=P.length)return;busy=true;cur=n;markTabs();
+ animateSheet(sheets[dir>0?cur:cur+1],dir>0?-Math.PI:0,1.15,()=>busy=false)}
+function goTo(n){if(busy||n===cur&&opened)return;
+ const step=()=>{if(cur===n){busy=false;return}
+  const dir=n>cur?1:-1;cur+=dir;markTabs();
+  animateSheet(sheets[dir>0?cur:cur+1],dir>0?-Math.PI:0,.62,step)};
+ if(!opened)openBook(()=>{busy=true;step()});else{busy=true;step()}}
+tabsEl.querySelectorAll('button').forEach(b=>b.onclick=()=>goTo(+b.dataset.i));
+document.getElementById('t-turn').onclick=()=>turn(1);
+document.getElementById('t-front').onclick=()=>{orbit=false;
+ document.getElementById('t-orbit').classList.remove('on');
+ gsap.to(book.rotation,{x:-.045,y:0,duration:.9,ease:'power3.out'})};
+document.getElementById('t-orbit').onclick=e=>{orbit=!orbit;e.target.classList.toggle('on',orbit)};
+document.getElementById('t-fan').onclick=e=>{
+ const go=()=>{fanned=!fanned;e.target.classList.toggle('on',fanned);
+  sheets.forEach((s,i)=>{if(i===0)return;
+   const target=fanned?-Math.PI*(.1+i*.155):(i<=cur?-Math.PI:0);
+   animateSheet(s,target,1.1)})};
+ opened?go():openBook(go)};
+document.getElementById('t-close').onclick=()=>{if(!opened||busy)return;busy=true;fanned=false;
+ document.getElementById('t-fan').classList.remove('on');
+ let i=sheets.length-1;const step=()=>{if(i<0){opened=false;cur=0;busy=false;markTabs();
+   hint.textContent='drag the cover to open';return}
+  animateSheet(sheets[i],0,.55,step);i--};
+ gsap.to(book.position,{x:-W/2,duration:1.4,ease:'power2.inOut'});step()};
+addEventListener('keydown',e=>{if(e.key==='ArrowRight')turn(1);if(e.key==='ArrowLeft')turn(-1)});
+/* drag: page turn / orbit */
+let drag=null;
+canvas.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY,moved:false}});
+addEventListener('pointermove',e=>{if(!drag)return;
+ const dx=e.clientX-drag.x,dy=e.clientY-drag.y;
+ if(Math.abs(dx)+Math.abs(dy)>6)drag.moved=true;
+ if(orbit||!opened&&Math.abs(dy)>Math.abs(dx)){
+  gsap.to(book.rotation,{y:THREE.MathUtils.clamp(dx*.004,-.7,.7),
+   x:-.045+THREE.MathUtils.clamp(dy*.0025,-.35,.35),duration:.5,overwrite:'auto'})}});
+addEventListener('pointerup',e=>{if(!drag)return;const dx=e.clientX-drag.x;
+ if(!drag.moved){if(!opened)openBook();else turn(e.clientX>innerWidth/2?1:-1)}
+ else if(!orbit&&Math.abs(dx)>60)turn(dx<0?1:-1);
+ drag=null});
+(function loop(){requestAnimationFrame(loop);
+ book.position.y=Math.sin(performance.now()*.0007)*.045;
+ renderer.render(scene,camera)})();
+</script><a id="home" href="index.html" style="position:fixed;left:18px;bottom:18px;z-index:7;background:#f3e5cf;color:#1c0d04;text-decoration:none;font:600 13px Inter,sans-serif;padding:12px 18px;border-radius:99px;box-shadow:0 10px 24px rgba(0,0,0,.45)">← THE KLOVE Home</a></body></html>
