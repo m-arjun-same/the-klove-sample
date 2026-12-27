@@ -210,10 +210,14 @@ header.scrolled .logo,header.scrolled .hours{box-shadow:0 10px 30px rgba(16,18,2
 .cta,.bigBtn{will-change:transform}
 .split img.ph{will-change:transform,clip-path}
 
-/* SAMPLE ONLY: Paradise plate-spin inside the hero circle — UI unchanged */
-.dish{animation:plateSpin 36s linear infinite;will-change:transform}
-.stage:hover .dish{animation-play-state:paused}
+/* SAMPLE ONLY: Paradise plate-spin + dish switch inside the hero circle — UI unchanged */
+.dish{animation:plateSpin 36s linear infinite;will-change:transform;cursor:pointer}
+.stage:hover .dish:not(.roll-out):not(.roll-in){animation-play-state:paused}
+.dish.roll-out{animation:rollOut .45s ease-in forwards}
+.dish.roll-in{animation:rollIn .5s ease-out forwards}
 @keyframes plateSpin{to{transform:rotate(360deg)}}
+@keyframes rollOut{to{transform:translateX(-130%) rotate(-340deg);opacity:0}}
+@keyframes rollIn{from{transform:translateX(130%) rotate(340deg);opacity:0}to{transform:translateX(0) rotate(0);opacity:1}}
 @media(prefers-reduced-motion:reduce){.dish{animation:none}}
 </style></head><body>
 <header><div class="wrap hbar">
@@ -254,5 +258,37 @@ header.scrolled .logo,header.scrolled .hours{box-shadow:0 10px 30px rgba(16,18,2
 const nav=document.getElementById('nav');
 document.getElementById('menuBtn').onclick=()=>nav.classList.add('open');
 document.getElementById('navClose').onclick=()=>nav.classList.remove('open');
+/* Dish switch in the same circle: scroll / click / swipe / arrow keys on the plate */
+const DISHES=[
+ {src:'assets/biryani.jpg',alt:'Biryani at THE KLOVE'},
+ {src:'assets/paneer.jpg',alt:'Paneer butter masala at THE KLOVE'},
+ {src:'assets/noodles.jpg',alt:'Hakka noodles at THE KLOVE'},
+ {src:'assets/kulcha.jpg',alt:'Masala kulcha at THE KLOVE'},
+ {src:'assets/babycorn.jpg',alt:'Chilli baby corn at THE KLOVE'}
+];
+DISHES.forEach(d=>{const i=new Image();i.src=d.src;});
+const stage=document.querySelector('.stage'),dish=document.getElementById('heroDish');
+let cur=0,rolling=false,wheelLock=0;
+function go(dir){
+ if(rolling)return; rolling=true;
+ cur=(cur+dir+DISHES.length)%DISHES.length;
+ dish.classList.add('roll-out');
+ setTimeout(()=>{
+  dish.src=DISHES[cur].src; dish.alt=DISHES[cur].alt;
+  dish.classList.remove('roll-out'); dish.classList.add('roll-in');
+  setTimeout(()=>{dish.classList.remove('roll-in');rolling=false;},520);
+ },460);
+}
+stage.addEventListener('wheel',e=>{e.preventDefault();const n=Date.now();if(n-wheelLock<900)return;wheelLock=n;go(e.deltaY>0?1:-1);},{passive:false});
+dish.addEventListener('click',()=>go(1));
+document.addEventListener('keydown',e=>{if(e.key==='ArrowRight')go(1);if(e.key==='ArrowLeft')go(-1);});
+/* Dishes keep coming from the spin on their own; hover holds the current dish */
+let hovering=false;
+stage.addEventListener('mouseenter',()=>hovering=true);
+stage.addEventListener('mouseleave',()=>hovering=false);
+setInterval(()=>{if(!hovering&&!rolling)go(1);},4500);
+let tx=null;
+stage.addEventListener('touchstart',e=>tx=e.touches[0].clientX,{passive:true});
+stage.addEventListener('touchend',e=>{if(tx===null)return;const dx=e.changedTouches[0].clientX-tx;tx=null;if(Math.abs(dx)>40)go(dx<0?1:-1);},{passive:true});
 </script>
 </body></html>
