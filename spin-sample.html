@@ -241,7 +241,7 @@ header.scrolled .logo,header.scrolled .hours{box-shadow:0 10px 30px rgba(16,18,2
     <h2>Fine dining, banquets, a dance floor and private dining — one address in Jagamara.</h2>
     <a class="cta" href="https://wa.me/918118050960?text=Hi%20THE%20KLOVE%2C%20I%20want%20to%20book" target="_blank" rel="noopener"><span>BOOK A TABLE</span><em>+</em></a>
    </div>
-   <div class="stage"><div class="ring" id="ring"></div><img class="dish" id="heroDish" src="assets/biryani.jpg" alt="Biryani at THE KLOVE"></div>
+   <div class="stage"><div class="ring" id="ring"></div><img class="dish" id="heroDish" src="assets/plate-biryani.webp" alt="Biryani plate at THE KLOVE"></div>
    <div class="heroRight">
     <img src="assets/tandoori.jpg" alt="Tandoori starter at THE KLOVE">
     <p>We serve North Indian, Chinese &amp; biryani — every day, 11 to 11.</p>
@@ -260,11 +260,11 @@ document.getElementById('menuBtn').onclick=()=>nav.classList.add('open');
 document.getElementById('navClose').onclick=()=>nav.classList.remove('open');
 /* Dish switch in the same circle: scroll / click / swipe / arrow keys on the plate */
 const DISHES=[
- {src:'assets/biryani.jpg',alt:'Biryani at THE KLOVE'},
- {src:'assets/paneer.jpg',alt:'Paneer butter masala at THE KLOVE'},
- {src:'assets/noodles.jpg',alt:'Hakka noodles at THE KLOVE'},
- {src:'assets/kulcha.jpg',alt:'Masala kulcha at THE KLOVE'},
- {src:'assets/babycorn.jpg',alt:'Chilli baby corn at THE KLOVE'}
+ {src:'assets/plate-biryani.webp',alt:'Biryani at THE KLOVE'},
+ {src:'assets/plate-paneer.webp',alt:'Paneer butter masala at THE KLOVE'},
+ {src:'assets/plate-noodles.webp',alt:'Hakka noodles at THE KLOVE'},
+ {src:'assets/plate-kulcha.webp',alt:'Masala kulcha at THE KLOVE'},
+ {src:'assets/plate-babycorn.webp',alt:'Chilli baby corn at THE KLOVE'}
 ];
 DISHES.forEach(d=>{const i=new Image();i.src=d.src;});
 const stage=document.querySelector('.stage'),dish=document.getElementById('heroDish');
