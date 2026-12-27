@@ -103,8 +103,7 @@ header{top:6px}header h1{font-size:37px}header p{font-size:10px;white-space:nowr
 <div class="tagline">— A TASTE OF SOMETHING DIFFERENT —</div>
 <p id="hint">drag the cover to open</p></header>
 <div id="tabs"></div>
-<nav id="tools"><button id="t-turn">turn</button><button id="t-orbit">orbit</button><hr>
-<button id="t-front">front</button><button id="t-fan">fan</button><button id="t-close">close</button></nav>
+
 <div id="orbit"></div><div id="stack"></div><div id="thali"></div><div id="redarc"></div>
 <div class="corner tl"><div class="cin"><img src="assets/paneer.jpg" alt=""><div class="cshine"></div></div></div>
 <div class="corner tr"><div class="cin"><img src="assets/kulcha.jpg" alt=""><div class="cshine"></div></div></div>
@@ -243,7 +242,7 @@ function photoHalf(cat,i,img){
 }
 function itemsHalf(cat,i){
   const[c,x]=cv();paper(x,cat,false);
-  x.strokeStyle='#d92323';x.lineWidth=7;x.beginPath();x.arc(0,512,486,-.5,.62);x.stroke();const cx=HW/2;x.textAlign='center';
+  const cx=HW/2;x.textAlign='center';
   pill(x,'THE MENU',cx,168,'#101214');
   let y=262;
   for(const[name,sub,price]of cat.items){
@@ -405,23 +404,11 @@ function goTo(n){
   opened?(busy=true,step()):openBook(()=>{busy=true;step()});
 }
 tabsEl.querySelectorAll('button').forEach(b=>b.onclick=()=>goTo(+b.dataset.i));
-document.getElementById('t-turn').onclick=()=>turn(1);
-document.getElementById('t-orbit').onclick=e=>{orbit=!orbit;e.target.classList.toggle('on',orbit)};
-document.getElementById('t-front').onclick=()=>{
-  orbit=false;document.getElementById('t-orbit').classList.remove('on');
-  gsap.to(book.rotation,{x:-.04,y:0,duration:.9,ease:'power3.out'})};
-document.getElementById('t-fan').onclick=e=>{
-  const go=()=>{fanned=!fanned;e.target.classList.toggle('on',fanned);
-    sheets.forEach((s,i)=>{if(i===0)return;
-      animateSheet(s,fanned?-Math.PI*(.12+i*.15):(i<=cur?-Math.PI:0),1.1)})};
-  opened?go():openBook(go)};
-document.getElementById('t-close').onclick=()=>{
-  if(!opened||busy)return;busy=true;fanned=false;
-  document.getElementById('t-fan').classList.remove('on');
-  let i=sheets.length-1;
-  const step=()=>{if(i<0){opened=false;cur=0;busy=false;markTabs();
-      hint.textContent='drag the cover to open';return}
-    animateSheet(sheets[i],0,.55,step);i--};step()};
+
+
+
+
+
 addEventListener('keydown',e=>{
   if(e.key==='ArrowRight')turn(1);if(e.key==='ArrowLeft')turn(-1)});
 
