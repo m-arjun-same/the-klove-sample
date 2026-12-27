@@ -560,7 +560,7 @@ if(window.gsap&&window.ScrollTrigger&&!reduced){
  gsap.fromTo('.lw',{opacity:.22},{opacity:1,color:'#ff9f37',stagger:.06,ease:'none',
   scrollTrigger:{trigger:lead,start:'top 85%',end:'top 40%',scrub:1}});
  // staggered groups
- [['.dishCard',.09],['.stat',.09],['.card',.12],['.rcard',.12],['.gal figure',.07],['.row',.06],['.catRow',.07]].forEach(([sel,st])=>{
+ [['.dishCard',.09],['.stat',.09],['.card',.12],['.rcard',.12],['.row',.06],['.catRow',.07]].forEach(([sel,st])=>{
   gsap.from(sel,{y:56,opacity:0,scale:.96,duration:.95,ease:'power3.out',stagger:st,
    scrollTrigger:{trigger:sel,start:'top 90%'}});});
  // split image wipe + parallax
@@ -575,6 +575,12 @@ if(window.gsap&&window.ScrollTrigger&&!reduced){
   scrollTrigger:{trigger:'.stageBox',start:'top 85%'}});
  gsap.from('#tabs button',{y:34,opacity:0,duration:.7,stagger:.08,ease:'power3.out',
   scrollTrigger:{trigger:'#tabs',start:'top 92%'}});
+ // gallery: Campione stack-explode — cards start stacked centre, scroll spreads them to collage, scroll back restacks
+ gsap.from('.gal figure',{
+  x:(i,el)=>{const st=el.parentElement.getBoundingClientRect(),r=el.getBoundingClientRect();return (st.left+st.width/2)-(r.left+r.width/2);},
+  y:(i,el)=>{const st=el.parentElement.getBoundingClientRect(),r=el.getBoundingClientRect();return (st.top+st.height/2)-(r.top+r.height/2);},
+  rotationY:72,rotation:0,scale:.8,transformPerspective:1200,ease:'power2.out',stagger:.07,
+  scrollTrigger:{trigger:'.gal',start:'top 92%',end:'top 28%',scrub:1,invalidateOnRefresh:true}});
  // gallery parallax speeds
  $$('.gal img').forEach((img,i)=>gsap.to(img,{y:(i%3-1)*26,ease:'none',
   scrollTrigger:{trigger:'.gal',start:'top bottom',end:'bottom top',scrub:1}}));
