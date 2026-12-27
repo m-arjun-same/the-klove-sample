@@ -139,6 +139,37 @@ footer .tag{text-align:center;color:#c9c9c9;margin:20px auto 44px;max-width:460p
 .fgrid a{display:block;font-size:17px;font-weight:600;margin:6px 0}
 .fgrid a:hover{color:var(--orange)}
 .fbot{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;color:#8b8b8b;font-size:12px;margin-top:44px}
+
+.split{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,64px);align-items:center;padding:clamp(44px,6vw,84px) 0}
+.split img.ph{width:100%;height:clamp(300px,42vw,520px);object-fit:cover;border-radius:22px}
+.split h3{font-size:clamp(36px,5.4vw,72px);letter-spacing:-.04em;line-height:1;text-transform:uppercase;margin:14px 0 16px}
+.split p{color:#3c3f42;line-height:1.7;max-width:480px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:36px}
+.stat{background:var(--panel);border-radius:16px;padding:22px}
+.stat b{font-size:clamp(26px,3.4vw,44px);letter-spacing:-.03em;display:block}
+.stat span{font-size:12px;color:var(--mut);text-transform:uppercase;letter-spacing:.08em}
+.catRow{display:grid;grid-template-columns:70px 1fr auto;gap:18px;align-items:center;padding:20px 6px;border-top:1.5px solid var(--ink)}
+.catRow:last-of-type{border-bottom:1.5px solid var(--ink)}
+.catRow h4{font-size:clamp(20px,2.6vw,32px);letter-spacing:-.02em}
+.catRow .n{font-family:ui-monospace,monospace;color:var(--red);font-weight:700}
+.gal{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.gal img{width:100%;height:220px;object-fit:cover;border-radius:16px}
+.gal img:nth-child(1){grid-column:span 2;height:300px}.gal img:nth-child(2){grid-column:span 2;height:300px}
+.rev{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.rcard{background:#fff;border-radius:20px;padding:28px}
+.rcard b{font-size:46px;letter-spacing:-.03em}.rcard .stars{color:var(--orange);font-size:18px;letter-spacing:2px}
+.rcard p{color:#3c3f42;line-height:1.6;margin-top:10px;font-size:14.5px}
+.map{width:100%;height:340px;border:0;border-radius:20px;margin-top:12px;filter:grayscale(.3)}
+.finalCta{text-align:center;padding:clamp(70px,10vw,130px) 0 10px}
+.finalCta h3{font-size:clamp(44px,8.6vw,124px);font-weight:680;letter-spacing:-.045em;line-height:.98;text-transform:uppercase}
+.finalCta .btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:36px}
+.bigBtn{background:var(--ink);color:#fff;border-radius:999px;padding:18px 34px;font-weight:650;font-size:15px}
+.bigBtn.red{background:var(--red)}.bigBtn:hover{background:var(--orange);color:var(--ink)}
+.fnav{display:flex;gap:22px;justify-content:center;flex-wrap:wrap;margin-top:30px}
+.fnav a{font-weight:600;font-size:14px}.fnav a:hover{color:var(--orange)}
+@media(max-width:900px){.split{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}
+.gal{grid-template-columns:repeat(2,1fr)}.gal img{height:160px}.gal img:nth-child(1),.gal img:nth-child(2){height:200px}
+.rev{grid-template-columns:1fr}}
 @media(max-width:900px){
  .wrap{padding:0 16px}.hours{display:none}
  .hero{padding-top:96px}
@@ -163,7 +194,7 @@ footer .tag{text-align:center;color:#c9c9c9;margin:20px auto 44px;max-width:460p
  <div class="hours"><b>11 AM – 11 PM</b><span>Open daily · Jagamara</span></div>
 </div></header>
 <nav id="nav"><button id="navClose" aria-label="Close">✕</button>
- <a href="#services">Services</a><a href="menu.html">Menu Page</a><a href="#food">Food</a><a href="#events">Events</a><a href="#visit">Visit</a>
+ <a href="#about">About</a><a href="#services">Services</a><a href="menu.html">Menu Page</a><a href="#gallery">Gallery</a><a href="#reviews">Reviews</a><a href="#visit">Visit</a>
  <a href="https://wa.me/918118050960?text=Hi%20THE%20KLOVE%2C%20I%20want%20to%20book" target="_blank" rel="noopener">Book on WhatsApp →</a>
 </nav>
 
@@ -191,8 +222,22 @@ footer .tag{text-align:center;color:#c9c9c9;margin:20px auto 44px;max-width:460p
  </div>
 </section>
 
+
+<section class="wrap" id="about"><div class="split">
+ <div><p class="mono" style="color:var(--red)">✕ 02 · About Us</p>
+ <h3>One address.<br>Every celebration.</h3>
+ <p>THE KLOVE is Jagamara's fine-dine restaurant with a banquet hall, a dance floor and private dining under one roof. North Indian, Chinese and biryani, served with service from the heart — family dinners, weddings and parties, 11 AM to 11 PM every day.</p>
+ <a class="cta" href="#visit"><span>VISIT US</span><em>→</em></a></div>
+ <img class="ph" src="assets/tandoori.jpg" alt="Dining at THE KLOVE">
+</div>
+<div class="stats">
+ <div class="stat"><b>4</b><span>Spaces under one roof</span></div>
+ <div class="stat"><b>200</b><span>Banquet guests, floating</span></div>
+ <div class="stat"><b>11–11</b><span>Open daily</span></div>
+ <div class="stat"><b>3</b><span>Cuisines — N. Indian, Chinese, Biryani</span></div>
+</div></section>
 <section class="wrap" id="food"><div class="panel">
- <p class="mono kicker">✕ The kitchen</p>
+ <p class="mono kicker">✕ 03 · Signature Dishes</p>
  <h3>Good food is good mood.</h3>
  <p class="lead">North Indian, Chinese and biryani from a kitchen built for celebrations — paneer butter masala, Klove special paneer mushroom, masala kulcha, mushroom 65 and chilli baby corn lead the table.</p>
  <a class="cta" href="menu.html" style="margin-top:22px"><span>OPEN MENU PAGE</span><em>→</em></a>
@@ -205,11 +250,32 @@ footer .tag{text-align:center;color:#c9c9c9;margin:20px auto 44px;max-width:460p
  </div>
 </div></section>
 
+
+<section class="wrap" id="menu" style="padding:70px 0 10px">
+ <div class="secHead"><h3>Our Menu</h3><p class="mono">✕ 04 · Categories</p></div>
+ <a class="catRow" href="menu.html"><span class="n">01</span><h4>Starters</h4><span class="arr">→</span></a>
+ <a class="catRow" href="menu.html"><span class="n">02</span><h4>North Indian</h4><span class="arr">→</span></a>
+ <a class="catRow" href="menu.html"><span class="n">03</span><h4>Biryani</h4><span class="arr">→</span></a>
+ <a class="catRow" href="menu.html"><span class="n">04</span><h4>Chinese</h4><span class="arr">→</span></a>
+ <a class="catRow" href="menu.html"><span class="n">05</span><h4>Breads &amp; Parties</h4><span class="arr">→</span></a>
+ <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:28px">
+  <a class="bigBtn red" href="menu.html">Open 3D Menu Page →</a>
+  <a class="bigBtn" href="https://wa.me/918118050960?text=Hi%20THE%20KLOVE%2C%20please%20send%20the%20menu" target="_blank" rel="noopener">Get Menu on WhatsApp</a>
+ </div>
+</section>
 <section class="statement wrap">
  <h3>For every<br><span class="r">celebration</span><br>you imagine</h3>
  <p>Four spaces under one roof in Jagamara — dine in, host two hundred, dance, or close the door on a private room. Pick your form of the evening.</p>
 </section>
 
+
+<section class="wrap" id="dining"><div class="split">
+ <img class="ph" src="assets/paneer.jpg" alt="THE KLOVE dining ambience">
+ <div><p class="mono" style="color:var(--red)">✕ 05 · Dining Experience</p>
+ <h3>White, light<br>&amp; celebration</h3>
+ <p>A bright white dining room, green textured wall with the illuminated KLOVE sign, stone accents and geometric pendant lights. Built for family lunches that turn into long evenings.</p>
+ <div class="cap" style="margin-top:22px"><span style="border-color:var(--ink)">Family dining</span><span style="border-color:var(--ink)">11 AM – 11 PM</span></div></div>
+</div></section>
 <section class="services wrap" id="services">
  <div class="secHead"><h3>Our services</h3><p class="mono">✕ 01 — 04 · The spaces</p></div>
  <div class="stageBox"><div class="stageInner">
@@ -241,6 +307,28 @@ footer .tag{text-align:center;color:#c9c9c9;margin:20px auto 44px;max-width:460p
  <a class="row" href="#events"><span class="n">07</span><h4>Home Delivery</h4><p>Order THE KLOVE at home through Zomato and Swiggy.</p><span class="arr">→</span></a>
 </section>
 
+
+<section class="wrap" id="private"><div class="split">
+ <div><p class="mono" style="color:var(--red)">✕ 06 · Private Dining</p>
+ <h3>Close the door.<br>Keep the party.</h3>
+ <p>Private dining rooms for 20 to 120 guests — family functions, kitty parties and business dinners, served your way by the same kitchen.</p>
+ <a class="cta" href="https://wa.me/918118050960?text=Hi%20THE%20KLOVE%2C%20I%20want%20to%20book%20private%20dining" target="_blank" rel="noopener"><span>BOOK PRIVATE DINING</span><em>+</em></a></div>
+ <img class="ph" src="assets/dal.jpg" alt="Private dining at THE KLOVE">
+</div></section>
+<section class="wrap" id="banquet"><div class="split">
+ <img class="ph" src="assets/biryani.jpg" alt="Banquet hall feast at THE KLOVE">
+ <div><p class="mono" style="color:var(--red)">✕ 07 · Banquet &amp; Events</p>
+ <h3>120 seated.<br>200 floating.</h3>
+ <p>Weddings, receptions, engagements, birthdays, baby showers and corporate events in one banquet hall — projector, celebration setup and a full feast from our kitchen.</p>
+ <a class="cta" href="https://wa.me/918118050960?text=Hi%20THE%20KLOVE%2C%20I%20want%20to%20book%20the%20banquet%20hall" target="_blank" rel="noopener"><span>BOOK YOUR EVENT</span><em>+</em></a></div>
+</div></section>
+<section class="wrap" id="dance"><div class="split">
+ <div><p class="mono" style="color:var(--red)">✕ 08 · Dance Floor &amp; Celebrations</p>
+ <h3>When dinner<br>turns to dancing</h3>
+ <p>A centralised-AC dance floor for sangeet, DJ nights, birthdays and parties that refuse to sit down.</p>
+ <a class="cta" href="https://wa.me/918118050960?text=Hi%20THE%20KLOVE%2C%20I%20want%20to%20book%20the%20dance%20floor" target="_blank" rel="noopener"><span>BOOK THE DANCE FLOOR</span><em>+</em></a></div>
+ <img class="ph" src="assets/noodles.jpg" alt="Celebrations at THE KLOVE">
+</div></section>
 <section class="shaped wrap" id="events">
  <h3>Made for<br>celebrations</h3>
  <div class="shapedGrid">
@@ -255,14 +343,41 @@ footer .tag{text-align:center;color:#c9c9c9;margin:20px auto 44px;max-width:460p
  </div>
 </section>
 
+
+<section class="wrap" id="gallery" style="padding:70px 0 10px">
+ <div class="secHead"><h3>Photo Gallery</h3><p class="mono">✕ 09 · Food &amp; celebrations</p></div>
+ <div class="gal">
+  <img src="assets/biryani.jpg" alt="Biryani"><img src="assets/paneer.jpg" alt="Paneer butter masala">
+  <img src="assets/tandoori.jpg" alt="Tandoori starter"><img src="assets/kulcha.jpg" alt="Masala kulcha">
+  <img src="assets/babycorn.jpg" alt="Chilli baby corn"><img src="assets/noodles.jpg" alt="Chinese noodles">
+  <img src="assets/dal.jpg" alt="Dal"><img src="assets/lassi.jpg" alt="Lassi">
+ </div>
+</section>
+<section class="wrap" id="reviews" style="padding:70px 0 10px">
+ <div class="secHead"><h3>Customer Reviews</h3><p class="mono">✕ 10 · Ratings from listings</p></div>
+ <div class="rev">
+  <div class="rcard"><b>4.1</b><div class="stars">★★★★☆</div><p>About 1,800 ratings across listings. Guests praise the ambience, starters, biryani and the party hall.</p></div>
+  <div class="rcard"><b>4.0</b><div class="stars">★★★★☆</div><p>JustDial — 2,081 ratings. A family place for celebrations in Jagamara, valued for space and variety.</p></div>
+  <div class="rcard"><b>3.8</b><div class="stars">★★★★☆</div><p>Zomato delivery — 3,261 ratings. THE KLOVE at home, ordered across Bhubaneswar.</p></div>
+ </div>
+</section>
 <section class="visit wrap" id="visit">
- <div class="secHead"><h3>Visit us</h3><p class="mono">✕ Jagamara, Bhubaneswar</p></div>
+ <div class="secHead"><h3>Visit us</h3><p class="mono">✕ 11 · Location &amp; Contact</p></div>
  <div class="visitGrid">
   <div class="vbox"><h4>Address</h4><p>2nd Floor, Mallick Complex, Jagamara Road, Jagamara, Khandagiri, Bhubaneswar, Odisha 751030</p>
    <p class="openNow"><span class="dot"></span><span id="openTxt">Open daily · 11 AM – 11 PM</span></p></div>
   <div class="vbox"><h4>Book / Call / WhatsApp</h4>
    <a class="big" href="tel:+918118050960">+91 81180 50960</a>
    <a class="big" href="mailto:info@theklove.in">info@theklove.in</a></div>
+ </div>
+<iframe class="map" title="THE KLOVE location map" loading="lazy" src="https://www.google.com/maps?q=THE%20KLOVE%20Jagamara%20Bhubaneswar%20751030&output=embed"></iframe>
+</section>
+<section class="finalCta wrap">
+ <p class="mono" style="color:var(--red)">✕ 12 · Reserve</p>
+ <h3>Your table<br>is <span style="color:var(--red)">waiting</span></h3>
+ <div class="btns">
+  <a class="bigBtn red" href="https://wa.me/918118050960?text=Hi%20THE%20KLOVE%2C%20I%20want%20to%20reserve%20a%20table" target="_blank" rel="noopener">Reserve a Table</a>
+  <a class="bigBtn" href="https://wa.me/918118050960?text=Hi%20THE%20KLOVE%2C%20I%20want%20to%20book%20an%20event" target="_blank" rel="noopener">Book Your Event</a>
  </div>
 </section>
 </main>
@@ -274,6 +389,7 @@ footer .tag{text-align:center;color:#c9c9c9;margin:20px auto 44px;max-width:460p
   <div><h5>Book a table / hall</h5><a href="https://wa.me/918118050960" target="_blank" rel="noopener">WhatsApp +91 81180 50960</a><a href="tel:+918118050960">Call us</a></div>
   <div><h5>Write to us</h5><a href="mailto:info@theklove.in">info@theklove.in</a><a href="#visit">Jagamara, Bhubaneswar 751030</a></div>
  </div>
+ <nav class="fnav"><a href="#about">About</a><a href="#food">Signature Dishes</a><a href="menu.html">Menu</a><a href="#services">Services</a><a href="#gallery">Gallery</a><a href="#reviews">Reviews</a><a href="#visit">Location</a><a href="https://www.instagram.com/thekloveindia/" target="_blank" rel="noopener">Instagram</a></nav>
  <div class="fbot"><span>© THE KLOVE, Bhubaneswar</span><span>11 AM – 11 PM · Open daily</span><span>Good food is good mood</span></div>
 </div></footer>
 
