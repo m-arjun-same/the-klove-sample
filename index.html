@@ -186,7 +186,30 @@ footer .tag{text-align:center;color:#c9c9c9;margin:20px auto 44px;max-width:460p
  .shaped h3{text-align:left}.shapedGrid p.body{justify-self:start}
  .fgrid{grid-template-columns:1fr}
 }
-</style></head><body>
+
+#loader{position:fixed;inset:0;background:var(--bg);z-index:200;display:grid;place-items:center;transition:opacity .7s,visibility .7s}
+#loader.done{opacity:0;visibility:hidden}
+#loader .lring{width:120px;height:120px;border-radius:50%;border:22px solid var(--red);border-top-color:transparent;animation:spin 1s linear infinite}
+#loader b{position:absolute;font-size:13px;letter-spacing:.2em}
+@keyframes spin{to{transform:rotate(360deg)}}
+#progress{position:fixed;top:0;left:0;height:3px;background:var(--red);width:0;z-index:120}
+#cursor{position:fixed;width:34px;height:34px;border:1.5px solid var(--red);border-radius:50%;pointer-events:none;z-index:150;transform:translate(-50%,-50%);transition:width .25s,height .25s,background .25s;display:none}
+#cursor.big{width:64px;height:64px;background:rgba(241,52,38,.12)}
+@media(pointer:fine){#cursor{display:block}}
+header.scrolled .logo,header.scrolled .hours{box-shadow:0 10px 30px rgba(16,18,20,.15)}
+.word{display:inline-block;overflow:hidden;vertical-align:top}
+.word>span{display:inline-block;will-change:transform}
+.dishCard img,.gal img{transition:transform .8s cubic-bezier(.2,.8,.2,1)}
+.dishCard:hover img,.gal img:hover{transform:scale(1.08)}
+.dishCard,.card,.rcard,.stat{transition:transform .45s cubic-bezier(.2,.8,.2,1),box-shadow .45s}
+.dishCard:hover,.card:hover,.rcard:hover,.stat:hover{transform:translateY(-8px);box-shadow:0 24px 44px rgba(16,18,20,.18)}
+.stageImg:after{content:"✦";position:absolute;top:44px;right:44px;color:#fff;font-size:20px;z-index:2}
+.stageImg:before{content:"";position:absolute;inset:44px;border:1.5px dotted rgba(255,255,255,.45);border-radius:50%;z-index:2;pointer-events:none}
+.tabs button{position:relative;overflow:hidden}
+.tabs button i{position:absolute;left:0;bottom:0;height:3px;background:var(--red);width:0;display:block}
+.cta,.bigBtn{will-change:transform}
+.split img.ph{will-change:transform,clip-path}
+</style></head><body><div id="loader"><div class="lring"></div><b>THE KLOVE</b></div><div id="progress"></div><div id="cursor"></div>
 
 <header><div class="wrap hbar">
  <a class="logo" href="#top"><i>K</i><i>+</i>THE&nbsp;KLOVE</a>
@@ -205,7 +228,7 @@ footer .tag{text-align:center;color:#c9c9c9;margin:20px auto 44px;max-width:460p
  <div class="wrap">
   <div class="heroGrid">
    <div class="heroLeft">
-    <p class="coord mono"><b>✕</b> x: 177&nbsp; y: 321 · Bhubaneswar</p>
+    <p class="coord mono"><b>✕</b> 01 · Hero · Bhubaneswar</p>
     <h2>Fine dining, banquets, a dance floor and private dining — one address in Jagamara.</h2>
     <a class="cta" href="https://wa.me/918118050960?text=Hi%20THE%20KLOVE%2C%20I%20want%20to%20book" target="_blank" rel="noopener"><span>BOOK A TABLE</span><em>+</em></a>
    </div>
@@ -289,10 +312,10 @@ footer .tag{text-align:center;color:#c9c9c9;margin:20px auto 44px;max-width:460p
   </div>
  </div></div>
  <div class="tabs" id="tabs">
-  <button class="on" data-i="0">Fine-Dine Restaurant<small>Dine in · 11–11</small></button>
-  <button data-i="1">Banquet Hall<small>120 seated · 200 floating</small></button>
-  <button data-i="2">Dance Floor<small>Centralised AC</small></button>
-  <button data-i="3">Private Dining<small>20 – 120 guests</small></button>
+  <button class="on" data-i="0"><i></i>Fine-Dine Restaurant<small>Dine in · 11–11</small></button>
+  <button data-i="1"><i></i>Banquet Hall<small>120 seated · 200 floating</small></button>
+  <button data-i="2"><i></i>Dance Floor<small>Centralised AC</small></button>
+  <button data-i="3"><i></i>Private Dining<small>20 – 120 guests</small></button>
  </div>
 </section>
 
@@ -421,23 +444,113 @@ function setSvc(i){
  $('#svcCap').innerHTML=s.cap.map(c=>'<span>'+c+'</span>').join('');
  $('#svcCta').href='https://wa.me/918118050960?text=Hi%20THE%20KLOVE%2C%20I%20want%20to%20'+s.msg;
  $$('#tabs button').forEach((b,j)=>b.classList.toggle('on',j===i));
- if(window.gsap)gsap.fromTo('.stageTxt, #svcImg',{y:26,opacity:.35},{y:0,opacity:1,duration:.55,ease:'power3.out',stagger:.06});
+ if(window.gsap){gsap.fromTo('#svcImg',{scale:1.14,opacity:.3,clipPath:'inset(0 0 0 100%)'},{scale:1,opacity:1,clipPath:'inset(0 0 0 0%)',duration:.85,ease:'power4.out'});
+ gsap.fromTo('.stageTxt > *',{y:34,opacity:0},{y:0,opacity:1,duration:.65,ease:'power3.out',stagger:.06});
+ const bar=document.querySelector('#tabs button.on i');
+ if(bar)gsap.fromTo(bar,{width:'0%'},{width:'100%',duration:4.2,ease:'none'});}
 }
 $$('#tabs button').forEach(b=>b.onclick=()=>setSvc(+b.dataset.i));
 (function(){const h=new Date(new Date().toLocaleString('en-US',{timeZone:'Asia/Kolkata'})).getHours();
  $('#openTxt').textContent=(h>=11&&h<23)?'Open now · till 11 PM tonight':'Opens 11 AM · daily till 11 PM';})();
-if(window.gsap&&window.ScrollTrigger){
+// loader failsafe
+setTimeout(()=>document.querySelector('#loader').classList.add('done'),1400);
+addEventListener('load',()=>setTimeout(()=>document.querySelector('#loader').classList.add('done'),450));
+// cursor + header + progress
+const cur=document.querySelector('#cursor');
+addEventListener('mousemove',e=>{cur.style.left=e.clientX+'px';cur.style.top=e.clientY+'px';});
+document.querySelectorAll('a,button').forEach(el=>{
+ el.addEventListener('mouseenter',()=>cur.classList.add('big'));
+ el.addEventListener('mouseleave',()=>cur.classList.remove('big'));});
+addEventListener('scroll',()=>{
+ document.querySelector('header').classList.toggle('scrolled',scrollY>60);
+ const h=document.documentElement;
+ document.querySelector('#progress').style.width=(scrollY/(h.scrollHeight-innerHeight)*100)+'%';
+},{passive:true});
+// services auto-cycle until user taps
+let svcI=0,svcAuto=true;
+const svcTimer=setInterval(()=>{if(!svcAuto)return;svcI=(svcI+1)%4;setSvc(svcI);},4200);
+$$('#tabs button').forEach(b=>b.addEventListener('click',()=>{svcAuto=false;clearInterval(svcTimer);svcI=+b.dataset.i;}));
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(window.gsap&&window.ScrollTrigger&&!reduced){
  gsap.registerPlugin(ScrollTrigger);
- if(window.Lenis){const lenis=new Lenis({lerp:.09});lenis.on('scroll',ScrollTrigger.update);
-  gsap.ticker.add(t=>lenis.raf(t*1000));gsap.ticker.lagSmoothing(0);}
- gsap.to('#ring',{rotate:200,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:1}});
- gsap.to('#heroDish',{y:70,scale:.94,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:1}});
- gsap.to('.o1',{rotate:40,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:1}});
- gsap.from('#giant',{xPercent:-3,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'60% top',scrub:1}});
- $$('.panel,.statement h3,.stageBox,.row,.card,.vbox').forEach(el=>{
-  gsap.from(el,{y:44,opacity:0,duration:.9,ease:'power3.out',
-   scrollTrigger:{trigger:el,start:'top 88%'}});});
- gsap.from('.shaped h3',{xPercent:5,ease:'none',
-  scrollTrigger:{trigger:'.shaped',start:'top bottom',end:'top 30%',scrub:1}});
+ if(window.Lenis){const lenis=new Lenis({lerp:.085});lenis.on('scroll',ScrollTrigger.update);
+  gsap.ticker.add(t=>lenis.raf(t*1000));gsap.ticker.lagSmoothing(0);
+  $$('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{
+   const t=document.querySelector(a.getAttribute('href'));
+   if(t){e.preventDefault();lenis.scrollTo(t,{offset:-70,duration:1.4});}}));}
+ // HERO entrance timeline
+ gsap.timeline({delay:.55,defaults:{ease:'power4.out'}})
+  .from('.logo,.menuBtn,.hours',{y:-34,opacity:0,duration:.9,stagger:.09})
+  .from('#heroDish',{scale:.72,rotate:-14,opacity:0,duration:1.25},'-=.55')
+  .from('#ring',{scale:.6,rotate:-80,opacity:0,duration:1.25},'<')
+  .from('.heroLeft>*',{y:44,opacity:0,duration:.9,stagger:.1},'-=.8')
+  .from('.heroRight',{x:60,opacity:0,duration:.9},'<')
+  .from('#giant',{yPercent:46,opacity:0,duration:1.1},'-=.6')
+  .from('.svcStrip a',{y:26,opacity:0,duration:.65,stagger:.06},'-=.65');
+ // hero idle + scroll scrub + mouse parallax
+ gsap.to('#heroDish',{rotate:360,duration:90,ease:'none',repeat:-1});
+ gsap.to('#ring',{rotate:'+=180',ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:1}});
+ gsap.to('.stage',{y:110,scale:.9,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:1}});
+ gsap.to('.heroLeft',{y:-70,opacity:.25,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:1}});
+ gsap.to('.heroRight',{y:-130,opacity:.2,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:1}});
+ gsap.to('#giant',{xPercent:-4,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:1}});
+ gsap.to('.o1',{rotate:55,scale:1.12,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:1}});
+ gsap.to('.o2',{rotate:-70,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:1}});
+ const stage=document.querySelector('.stage');
+ document.querySelector('.hero').addEventListener('mousemove',e=>{
+  const dx=(e.clientX/innerWidth-.5),dy=(e.clientY/innerHeight-.5);
+  gsap.to(stage,{x:dx*26,rotationY:dx*7,rotationX:-dy*7,transformPerspective:900,duration:.7,ease:'power3.out'});
+  gsap.to('.heroLeft',{x:dx*-14,duration:.7});gsap.to('.heroRight',{x:dx*14,duration:.7});});
+ // word-mask heading reveals
+ $$('.split h3,.statement h3,.shaped h3,.finalCta h3,.secHead h3,.panel h3').forEach(h=>{
+  h.innerHTML=h.innerHTML.split(/(<br\s*\/?>)/).map(part=>{
+   if(part.startsWith('<br'))return part;
+   return part.replace(/>([^<]+)</g,(m,t)=>'>'+t.split(' ').map(w=>w?`<span class="word"><span>${w}</span></span>`:'').join(' ')+'<')
+     .replace(/^([^<]+)/,t=>t.split(' ').map(w=>w?`<span class="word"><span>${w}</span></span>`:'').join(' '));
+  }).join('');
+  gsap.from(h.querySelectorAll('.word>span'),{yPercent:115,rotate:4,duration:1,ease:'power4.out',stagger:.055,
+   scrollTrigger:{trigger:h,start:'top 86%'}});});
+ // statement lines opposite slide
+ gsap.from('.statement h3',{xPercent:-5,ease:'none',scrollTrigger:{trigger:'.statement',start:'top bottom',end:'top 25%',scrub:1}});
+ gsap.from('.shaped h3',{xPercent:6,ease:'none',scrollTrigger:{trigger:'.shaped',start:'top bottom',end:'top 25%',scrub:1}});
+ gsap.to('.motif',{rotate:180,scale:1.25,ease:'none',scrollTrigger:{trigger:'.shaped',start:'top bottom',end:'bottom top',scrub:1}});
+ // black panel scale-in + word highlight scrub
+ gsap.from('.panel',{scale:.94,y:70,borderRadius:60,ease:'none',
+  scrollTrigger:{trigger:'.panel',start:'top bottom',end:'top 35%',scrub:1}});
+ const lead=document.querySelector('.panel p.lead');
+ lead.innerHTML=lead.textContent.split(' ').map(w=>`<span class="lw">${w}</span>`).join(' ');
+ gsap.fromTo('.lw',{opacity:.22},{opacity:1,color:'#ff9f37',stagger:.06,ease:'none',
+  scrollTrigger:{trigger:lead,start:'top 85%',end:'top 40%',scrub:1}});
+ // staggered groups
+ [['.dishCard',.09],['.stat',.09],['.card',.12],['.rcard',.12],['.gal img',.07],['.row',.06],['.catRow',.07]].forEach(([sel,st])=>{
+  gsap.from(sel,{y:56,opacity:0,scale:.96,duration:.95,ease:'power3.out',stagger:st,
+   scrollTrigger:{trigger:sel,start:'top 90%'}});});
+ // split image wipe + parallax
+ $$('.split').forEach(sp=>{
+  const img=sp.querySelector('img.ph');if(!img)return;
+  gsap.fromTo(img,{clipPath:'inset(0 0 100% 0)',scale:1.18},{clipPath:'inset(0 0 0% 0)',scale:1,duration:1.25,ease:'power4.inOut',
+   scrollTrigger:{trigger:sp,start:'top 78%'}});
+  gsap.from(sp.querySelectorAll('p,.cta,.cap'),{y:36,opacity:0,duration:.9,stagger:.09,ease:'power3.out',
+   scrollTrigger:{trigger:sp,start:'top 72%'}});});
+ // services stage entrance + tab progress
+ gsap.from('.stageBox',{y:80,scale:.96,opacity:0,duration:1.1,ease:'power3.out',
+  scrollTrigger:{trigger:'.stageBox',start:'top 85%'}});
+ gsap.from('#tabs button',{y:34,opacity:0,duration:.7,stagger:.08,ease:'power3.out',
+  scrollTrigger:{trigger:'#tabs',start:'top 92%'}});
+ // gallery parallax speeds
+ $$('.gal img').forEach((img,i)=>gsap.to(img,{y:(i%3-1)*26,ease:'none',
+  scrollTrigger:{trigger:'.gal',start:'top bottom',end:'bottom top',scrub:1}}));
+ // visit + footer
+ gsap.from('.vbox,.map',{y:54,opacity:0,duration:.95,stagger:.12,ease:'power3.out',
+  scrollTrigger:{trigger:'.visit',start:'top 82%'}});
+ gsap.from('footer .giant',{yPercent:42,opacity:0,duration:1.15,ease:'power4.out',
+  scrollTrigger:{trigger:'footer',start:'top 82%'}});
+ gsap.from('.finalCta .btns a',{y:40,opacity:0,scale:.92,duration:.8,stagger:.12,ease:'back.out(1.7)',
+  scrollTrigger:{trigger:'.finalCta',start:'top 75%'}});
+ // magnetic buttons
+ $$('.cta,.bigBtn,.menuBtn').forEach(el=>{
+  el.addEventListener('mousemove',e=>{const r=el.getBoundingClientRect();
+   gsap.to(el,{x:(e.clientX-r.left-r.width/2)*.22,y:(e.clientY-r.top-r.height/2)*.3,duration:.4});});
+  el.addEventListener('mouseleave',()=>gsap.to(el,{x:0,y:0,duration:.55,ease:'elastic.out(1,.45)'}));});
 }
 </script></body></html>
