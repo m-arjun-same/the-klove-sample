@@ -227,7 +227,6 @@ function coverHalf(left){
 }
 function photoHalf(cat,i,img){
   const[c,x]=cv();paper(x,cat,true);const cx=HW/2;x.textAlign='center';
-  x.strokeStyle='#d92323';x.lineWidth=7;x.beginPath();x.arc(HW,512,486,Math.PI-.62,Math.PI+.5);x.stroke();
   x.strokeStyle='#e07b2a';x.lineWidth=5;
   [[70,470],[52,512],[70,554]].forEach(([lx,ly])=>{x.beginPath();x.moveTo(lx,ly);x.lineTo(lx+30,ly-14);x.stroke()});
   pill(x,cat.kicker,cx,168,cat.accent);
