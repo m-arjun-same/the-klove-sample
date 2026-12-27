@@ -25,6 +25,34 @@ header p{font-family:ui-monospace,monospace;font-size:11px;color:#6e6e6e;margin-
 #home{position:fixed;left:18px;bottom:18px;z-index:6;background:#101214;color:#fff;text-decoration:none;font-weight:600;font-size:13px;padding:12px 18px;border-radius:99px;box-shadow:0 10px 24px rgba(0,0,0,.35)}
 footer{position:fixed;left:18px;bottom:76px;font-family:ui-monospace,monospace;font-size:10px;color:#6e6e6e;z-index:5;text-transform:uppercase;letter-spacing:.06em}
 #load{position:fixed;inset:0;display:grid;place-items:center;z-index:9;font-weight:680;letter-spacing:.18em;font-size:13px;text-transform:uppercase;background:#e7e5e0;color:#101214;transition:opacity .6s}
+
+#plate3d{position:fixed;z-index:3;perspective:900px;opacity:0;pointer-events:none;transition:opacity .45s}
+#plate3d.show{opacity:1;pointer-events:auto}
+#plate3d .inner{position:absolute;inset:0;transform-style:preserve-3d;will-change:transform;cursor:pointer}
+#plate3d .rim{position:absolute;inset:0;border-radius:50%;transform:translateZ(-12px);
+background:conic-gradient(from 210deg,#7a7d82,#e8e9ea,#5b5e63,#d7d8da,#83868c,#f2f2f3,#6d7076,#7a7d82);
+box-shadow:0 22px 34px rgba(16,18,20,.35),inset 0 0 0 2px rgba(16,18,20,.25)}
+#plate3d .ph{position:absolute;inset:2.6%;border-radius:50%;overflow:hidden;box-shadow:inset 0 0 44px rgba(0,0,0,.28)}
+#plate3d .ph img{width:100%;height:100%;object-fit:cover;display:block;transform:scale(1.05)}
+#plate3d .shine{position:absolute;inset:2.6%;border-radius:50%;transform:translateZ(20px);pointer-events:none;
+background:radial-gradient(circle at var(--lx,35%) var(--ly,28%),rgba(255,255,255,.34),transparent 42%),
+radial-gradient(circle at 50% 88%,transparent 55%,rgba(0,0,0,.30))}
+#plate3d .pring{position:absolute;inset:-1.6%;border-radius:50%;transform:translateZ(26px);pointer-events:none;
+border:6px solid #f13426;border-top-color:transparent;rotate:24deg}
+#plate3d .steam{position:absolute;left:50%;top:4%;transform:translateZ(44px);pointer-events:none}
+#plate3d .steam i{position:absolute;bottom:0;width:11px;height:56px;border-radius:50%;opacity:0;
+background:radial-gradient(ellipse,rgba(255,255,255,.85),transparent 70%);filter:blur(4px);
+animation:prise 2.8s ease-in infinite}
+#plate3d .steam i:nth-child(1){left:-48px}#plate3d .steam i:nth-child(2){left:-6px;animation-delay:.9s}
+#plate3d .steam i:nth-child(3){left:38px;animation-delay:1.8s}
+@keyframes prise{0%{transform:translateY(10px) scale(.6);opacity:0}35%{opacity:.75}
+100%{transform:translateY(-70px) scale(1.3) translateX(9px);opacity:0}}
+#plate3d .pchip{position:absolute;right:-4%;bottom:9%;z-index:4;background:#f13426;color:#fff;
+font:600 11px Inter;letter-spacing:.04em;padding:8px 13px;border-radius:99px;white-space:nowrap;
+transform:translateZ(52px) rotate(3deg);box-shadow:0 12px 22px rgba(16,18,20,.3);
+opacity:0;transition:.4s cubic-bezier(.2,1.4,.4,1)}
+#plate3d:hover .pchip,#plate3d.touch .pchip{opacity:1}
+@media(prefers-reduced-motion:reduce){#plate3d .steam i{animation:none}}
 @media(max-width:640px){
 header{top:10px}header h1{font-size:30px}header p{font-size:9.5px;white-space:nowrap}
 #tabs{top:82px;width:94vw;gap:5px}#tabs button{padding:10px 2px;font-size:12px}#tabs button span{display:none}
@@ -41,6 +69,11 @@ footer{display:none}body:after{display:none}
 <nav id="tools"><button id="t-turn">turn</button><button id="t-orbit">orbit</button><hr>
 <button id="t-front">front</button><button id="t-fan">fan</button><button id="t-close">close</button></nav>
 <div class="redring"></div><canvas id="c"></canvas>
+<div id="plate3d"><div class="inner" id="plateInner">
+<div class="rim"></div><div class="ph"><img id="plateImg" alt="Dish plate"></div>
+<div class="shine"></div><div class="pring"></div>
+<div class="steam"><i></i><i></i><i></i></div>
+<div class="pchip" id="plateChip"></div></div></div>
 <a id="home" href="index.html">← THE KLOVE Home</a>
 <a id="wa" href="https://wa.me/918118050960?text=Hello%20The%20Klove%2C%20I%20want%20to%20book%20a%20table" target="_blank" rel="noopener">Book on WhatsApp</a>
 <footer>Sample menu · prices from public listings, to confirm · +91 81180 50960</footer>
@@ -261,7 +294,7 @@ const hint=document.getElementById('hint');
 const tabsEl=document.getElementById('tabs');
 tabsEl.innerHTML=BOOK.categories.map((cat,i)=>
   `<button data-i="${i}">0${i+1}<span> ${cat.tab}</span></button>`).join('');
-function markTabs(){tabsEl.querySelectorAll('button')
+function markTabs(){syncPlate();tabsEl.querySelectorAll('button')
   .forEach((b,j)=>b.classList.toggle('on',opened&&j===cur))}
 
 const loadImg=src=>new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.src=src});
@@ -358,5 +391,44 @@ addEventListener('pointerup',e=>{
   else if(opened&&Math.abs(dx)>60)turn(dx<0?1:-1);
   drag=null;
 });
-renderer.setAnimationLoop(()=>renderer.render(scene,camera));
+
+/* ---------- 3D plate asset on the photo page ---------- */
+const plateEl=document.getElementById('plate3d'),plateInner=document.getElementById('plateInner');
+const plateImg=document.getElementById('plateImg'),plateChip=document.getElementById('plateChip');
+const PLATES=['assets/plate-tandoori.png','assets/paneer.jpg','assets/biryani.jpg','assets/noodles.jpg','assets/kulcha.jpg'];
+function syncPlate(){
+  plateImg.src=PLATES[cur];
+  const top=BOOK.categories[cur].items[0];
+  plateChip.textContent=top[2]==='popular'?'★ POPULAR':top[2];
+}
+const _v=new THREE.Vector3();
+function placePlate(){
+  sheets.forEach((sh,i)=>sh.g.position.z=sh.angle<-Math.PI/2?.05+i*.02:.32-i*.02);
+  const show=opened&&!busy&&!fanned&&sheets.length;
+  plateEl.classList.toggle('show',!!show);
+  if(!show)return;
+  _v.set(-R,book.position.y+(560-512)/1024*2*R*-1,0.34).project(camera);
+  const cx=(_v.x*.5+.5)*innerWidth, cy=(-_v.y*.5+.5)*innerHeight;
+  _v.set(-R+436/1024*R,book.position.y,0.34).project(camera);
+  const ex=(_v.x*.5+.5)*innerWidth;
+  const d=Math.abs(ex-cx)*2;
+  plateEl.style.width=plateEl.style.height=d+'px';
+  plateEl.style.left=(cx-d/2)+'px';plateEl.style.top=(cy-d/2)+'px';
+}
+gsap.to(plateInner,{y:-7,duration:2.6,yoyo:true,repeat:-1,ease:'sine.inOut'});
+function plateTilt(cx,cy){
+  const r=plateEl.getBoundingClientRect();
+  const nx=(cx-r.left)/r.width-.5,ny=(cy-r.top)/r.height-.5;
+  gsap.to(plateInner,{rotationY:nx*26,rotationX:-ny*22,scale:1.05,duration:.5,ease:'power2.out',overwrite:'auto'});
+  plateInner.style.setProperty('--lx',(35+nx*55)+'%');
+  plateInner.style.setProperty('--ly',(28+ny*55)+'%');
+}
+function plateRest(){gsap.to(plateInner,{rotationY:0,rotationX:0,scale:1,duration:.9,ease:'elastic.out(1,.55)',overwrite:'auto'})}
+plateEl.addEventListener('pointermove',e=>plateTilt(e.clientX,e.clientY));
+plateEl.addEventListener('pointerleave',()=>{plateEl.classList.remove('touch');plateRest()});
+plateEl.addEventListener('pointerdown',e=>{plateEl.classList.add('touch');plateTilt(e.clientX,e.clientY);
+  drag={x:e.clientX,y:e.clientY,moved:false}});
+plateEl.addEventListener('pointerup',()=>setTimeout(()=>{plateEl.classList.remove('touch');plateRest()},900));
+syncPlate();
+renderer.setAnimationLoop(()=>{renderer.render(scene,camera);placePlate()});
 </script></body></html>
