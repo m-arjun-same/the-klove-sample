@@ -1,20 +1,50 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>The Klove — Menu</title><meta name="description" content="The Klove fine dine restaurant, Jagamara Bhubaneswar — open the circular menu book in 3D.">
-<meta property="og:title" content="The Klove — Menu"><meta property="og:description" content="North Indian · Chinese · Biryani. Jagamara, Bhubaneswar.">
-<meta property="og:image" content="https://m-arjun-same.github.io/the-klove-sample/assets/paneer.jpg"><meta name="twitter:card" content="summary_large_image">
+<title>The Klove — Menu</title>
+<meta property="og:title" content="The Klove — Menu">
+<meta property="og:image" content="https://m-arjun-same.github.io/the-klove-sample/assets/paneer.jpg">
 <link href="lib/fonts.css" rel="stylesheet">
 <style>
 *{margin:0;box-sizing:border-box}html,body{height:100%;overflow:hidden}
-body{background:#e7e5e0;color:#101214;font-family:Inter,system-ui,sans-serif}
-body:before{content:"";position:fixed;width:118vmin;height:118vmin;left:50%;top:52%;transform:translate(-50%,-50%);border:1.5px dotted rgba(16,18,20,.55);border-radius:50%;pointer-events:none}
-body:after{content:"✦";position:fixed;left:34%;top:11%;font-size:18px;pointer-events:none}
+body{background:radial-gradient(120% 90% at 50% 38%,#fdf6e9 0%,#f6e8cf 55%,#ecd9b8 100%);color:#101214;font-family:Inter,system-ui,sans-serif}
+#orbit{position:fixed;left:50%;top:54%;transform:translate(-50%,-50%);border:1.5px dotted rgba(146,110,52,.65);border-radius:50%;pointer-events:none;z-index:0}
+#stack{position:fixed;left:50%;top:54%;transform:translate(-50%,-50%);border-radius:50%;pointer-events:none;z-index:0;
+background:radial-gradient(circle,#f7ecd7 0 58%,#efe0c6 59% 72%,#f9f1e0 73% 86%,#e9d8b8 87% 100%);
+box-shadow:0 40px 70px rgba(120,84,30,.32),inset 0 0 0 2px rgba(201,168,106,.55)}
+#redarc{position:fixed;left:50%;top:54%;transform:translate(-50%,-50%) rotate(-18deg);border-radius:50%;pointer-events:none;z-index:1;
+border:2px solid transparent;border-top-color:#d92323;border-right-color:#d92323}
+#redarc:before,#redarc:after{content:"";position:absolute;width:13px;height:13px;border-radius:50%;background:#d92323}
+#redarc:before{left:6%;top:12%}#redarc:after{right:-4px;top:56%}
+#thali{position:fixed;left:50%;top:54%;transform:translate(-50%,-50%);border-radius:50%;pointer-events:none;z-index:0;
+background:radial-gradient(ellipse at 50% 42%,#fffaf0 0%,#f3e3c2 68%,#dfc491 92%,#c9a86a 100%);
+box-shadow:0 34px 60px rgba(120,84,30,.35),inset 0 0 0 3px rgba(201,168,106,.8),inset 0 0 44px rgba(160,118,52,.35)}
+.corner{position:fixed;z-index:2;border-radius:50%;perspective:700px;cursor:pointer;
+box-shadow:0 18px 34px rgba(120,84,30,.4),inset 0 0 0 4px rgba(201,168,106,.9);animation:floaty 7s ease-in-out infinite}
+.corner .cin{position:absolute;inset:0;border-radius:50%;overflow:hidden;transform-style:preserve-3d;will-change:transform;
+box-shadow:0 18px 34px rgba(120,84,30,.4),inset 0 0 0 4px rgba(201,168,106,.9)}
+.corner img{width:100%;height:100%;object-fit:cover;display:block;transform:scale(1.06)}
+.corner .cshine{position:absolute;inset:0;border-radius:50%;transform:translateZ(22px);pointer-events:none;
+background:radial-gradient(circle at var(--lx,35%) var(--ly,28%),rgba(255,255,255,.36),transparent 44%),
+radial-gradient(circle at 50% 90%,transparent 52%,rgba(60,32,4,.34))}
+.corner.tl{width:34vmin;height:34vmin;left:-13vmin;top:-9vmin}
+.corner.tr{width:36vmin;height:36vmin;right:-14vmin;top:-11vmin;animation-delay:-2s}
+.corner.bl{width:24vmin;height:24vmin;left:-7vmin;bottom:9vmin;animation-delay:-4s}
+.corner.br{width:38vmin;height:38vmin;right:-15vmin;bottom:-10vmin;animation-delay:-1s}
+@keyframes floaty{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-9px) rotate(1.2deg)}}
+.leaf{position:fixed;z-index:2;width:34px;height:16px;background:linear-gradient(90deg,#4d7c2f,#6fa544);
+border-radius:100% 4px 100% 4px;pointer-events:none;opacity:.9;animation:floaty 6s ease-in-out infinite}
+@media(prefers-reduced-motion:reduce){.corner,.leaf{animation:none}}
 #c{position:fixed;inset:0;touch-action:none;cursor:grab;z-index:1}#c:active{cursor:grabbing}
-.redring{position:fixed;width:min(70vmin,640px);aspect-ratio:1;left:50%;top:54%;transform:translate(-50%,-50%) rotate(24deg);border:38px solid #f13426;border-top-color:transparent;border-radius:50%;z-index:0;pointer-events:none}
-header{position:fixed;top:14px;left:0;right:0;text-align:center;z-index:5;pointer-events:none}
-header h1{font-weight:680;letter-spacing:-.04em;text-transform:uppercase;font-size:clamp(30px,4.6vw,54px);line-height:1}header h1 i{color:#f13426;font-style:normal}
-header p{font-family:ui-monospace,monospace;font-size:11px;color:#6e6e6e;margin-top:6px;letter-spacing:.08em;text-transform:uppercase}
-#tabs{position:fixed;top:104px;left:50%;transform:translateX(-50%);display:flex;gap:6px;z-index:6;width:min(820px,94vw)}
-#tabs button{flex:1;border:1.5px solid #101214;cursor:pointer;border-radius:999px;padding:12px 6px;font:600 11px Inter;letter-spacing:.06em;color:#101214;background:transparent;transition:.25s}
+header{position:fixed;top:10px;z-index:5}
+.lotus{color:#d92323;font-size:30px;line-height:1}
+.brand{font:600 19px Inter;letter-spacing:.42em;color:#2b1a0c;margin-top:2px}
+.brandsub{font:500 10px Inter;letter-spacing:.34em;color:#6b4a26;margin-top:3px}
+.tagline{font:500 12px Inter;letter-spacing:.30em;color:#2b1a0c;margin-top:8px}
+header{position:fixed;top:10px;left:0;right:0;text-align:center;z-index:5;pointer-events:none}
+header h1{font-family:Fraunces,serif;font-weight:700;color:#2b1a0c;letter-spacing:-.01em;text-transform:uppercase;font-size:clamp(34px,9vw,54px);line-height:1.05;margin-top:10px}
+header h1 i{color:#f13426;font-style:normal}
+header p{font-family:ui-monospace,monospace;font-size:11px;color:#8a6a3b;margin-top:6px;letter-spacing:.08em;text-transform:uppercase}
+#tabs{position:fixed;top:212px;left:50%;transform:translateX(-50%);display:flex;gap:6px;z-index:6;width:min(820px,94vw)}
+#tabs button{flex:1;border:1.5px solid #101214;cursor:pointer;border-radius:999px;padding:11px 6px;font:600 11px Inter;letter-spacing:.06em;color:#101214;background:transparent;transition:.25s}
 #tabs button.on{background:#101214;color:#fff;transform:translateY(-3px);box-shadow:0 10px 22px rgba(16,18,20,.3)}
 #tabs button:hover{background:#f13426;border-color:#f13426;color:#fff}
 #tools{position:fixed;left:16px;top:50%;transform:translateY(-50%);z-index:6;display:flex;flex-direction:column;gap:2px;border-radius:99px;padding:14px 6px;background:#101214}
@@ -23,9 +53,7 @@ header p{font-family:ui-monospace,monospace;font-size:11px;color:#6e6e6e;margin-
 #tools hr{border:0;border-top:1px solid rgba(255,255,255,.25);margin:5px 8px}
 #wa{position:fixed;right:18px;bottom:18px;z-index:6;background:#f13426;color:#fff;text-decoration:none;font-weight:600;font-size:13px;padding:12px 18px;border-radius:99px;box-shadow:0 10px 24px rgba(0,0,0,.45)}
 #home{position:fixed;left:18px;bottom:18px;z-index:6;background:#101214;color:#fff;text-decoration:none;font-weight:600;font-size:13px;padding:12px 18px;border-radius:99px;box-shadow:0 10px 24px rgba(0,0,0,.35)}
-footer{position:fixed;left:18px;bottom:76px;font-family:ui-monospace,monospace;font-size:10px;color:#6e6e6e;z-index:5;text-transform:uppercase;letter-spacing:.06em}
-#load{position:fixed;inset:0;display:grid;place-items:center;z-index:9;font-weight:680;letter-spacing:.18em;font-size:13px;text-transform:uppercase;background:#e7e5e0;color:#101214;transition:opacity .6s}
-
+#load{position:fixed;inset:0;display:grid;place-items:center;z-index:9;font-weight:680;letter-spacing:.18em;font-size:13px;text-transform:uppercase;background:#f6e8cf;color:#101214;transition:opacity .6s}
 #plate3d{position:fixed;z-index:3;perspective:900px;opacity:0;pointer-events:none;transition:opacity .45s}
 #plate3d.show{opacity:1;pointer-events:auto}
 #plate3d .inner{position:absolute;inset:0;transform-style:preserve-3d;will-change:transform;cursor:pointer}
@@ -37,8 +65,8 @@ box-shadow:0 22px 34px rgba(16,18,20,.35),inset 0 0 0 2px rgba(16,18,20,.25)}
 #plate3d .shine{position:absolute;inset:2.6%;border-radius:50%;transform:translateZ(20px);pointer-events:none;
 background:radial-gradient(circle at var(--lx,35%) var(--ly,28%),rgba(255,255,255,.34),transparent 42%),
 radial-gradient(circle at 50% 88%,transparent 55%,rgba(0,0,0,.30))}
-#plate3d .pring{position:absolute;inset:-1.6%;border-radius:50%;transform:translateZ(26px);pointer-events:none;
-border:6px solid #f13426;border-top-color:transparent;rotate:24deg}
+#plate3d .pring{position:absolute;inset:-1.2%;border-radius:50%;transform:translateZ(26px);pointer-events:none;
+border:3px solid rgba(146,110,52,.85)}
 #plate3d .steam{position:absolute;left:50%;top:4%;transform:translateZ(44px);pointer-events:none}
 #plate3d .steam i{position:absolute;bottom:0;width:11px;height:56px;border-radius:50%;opacity:0;
 background:radial-gradient(ellipse,rgba(255,255,255,.85),transparent 70%);filter:blur(4px);
@@ -52,42 +80,52 @@ font:600 11px Inter;letter-spacing:.04em;padding:8px 13px;border-radius:99px;whi
 transform:translateZ(52px) rotate(3deg);box-shadow:0 12px 22px rgba(16,18,20,.3);
 opacity:0;transition:.4s cubic-bezier(.2,1.4,.4,1)}
 #plate3d:hover .pchip,#plate3d.touch .pchip{opacity:1}
-@media(prefers-reduced-motion:reduce){#plate3d .steam i{animation:none}}
 @media(max-width:640px){
-header{top:10px}header h1{font-size:30px}header p{font-size:9.5px;white-space:nowrap}
-#tabs{top:82px;width:94vw;gap:5px}#tabs button{padding:10px 2px;font-size:12px}#tabs button span{display:none}
-#tools{left:50%;top:auto;bottom:12px;transform:translateX(-50%);flex-direction:row;padding:5px 8px;max-width:96vw}
-#tools hr{display:none}#tools button{padding:8px 10px;font-size:12px}
-#wa{right:12px;bottom:64px;padding:11px 16px;font-size:13px}
-#home{left:12px;bottom:64px;padding:11px 14px;font-size:13px}
-footer{display:none}body:after{display:none}
-.redring{width:54vw;border-width:22px;top:52%}}
+.corner.tl{width:26vmin;height:26vmin;left:-11vmin;top:-8vmin}
+.corner.tr{width:27vmin;height:27vmin;right:-12vmin;top:-9vmin}
+.corner.bl{width:20vmin;height:20vmin;left:-8vmin;bottom:12vmin}
+.corner.br{width:29vmin;height:29vmin;right:-13vmin;bottom:-8vmin}
+header{top:6px}header h1{font-size:37px}header p{font-size:10px;white-space:nowrap}
+.brand{font-size:16px}.lotus{font-size:24px}
+#tabs{top:204px;width:94vw;gap:5px}#tabs button{padding:9px 2px;font-size:12px}#tabs button span{display:none}
+#tools{left:50%;top:auto;bottom:10px;transform:translateX(-50%);flex-direction:row;padding:5px 8px;max-width:96vw}
+#tools hr{display:none}#tools button{padding:8px 10px;font-size:12px}#tools button+button{border-left:1px solid rgba(255,255,255,.25);border-radius:0}
+#wa{right:12px;bottom:60px;padding:11px 16px;font-size:13px}
+#home{left:12px;bottom:60px;padding:11px 14px;font-size:13px}}
+@media(prefers-reduced-motion:reduce){#plate3d .steam i{animation:none}}
 </style></head><body>
 <div id="load">opening the menu…</div>
-<header><h1>THE KLOVE<i>.</i> MENU</h1><p id="hint">drag the cover to open</p></header>
+<header>
+<div class="lotus">❦</div>
+<div class="brand">THE KLOVE</div>
+<div class="brandsub">— RESTAURANT &amp; BANQUET —</div>
+<h1>THE KLOVE<i>.</i> MENU</h1>
+<div class="tagline">— A TASTE OF SOMETHING DIFFERENT —</div>
+<p id="hint">drag the cover to open</p></header>
 <div id="tabs"></div>
 <nav id="tools"><button id="t-turn">turn</button><button id="t-orbit">orbit</button><hr>
 <button id="t-front">front</button><button id="t-fan">fan</button><button id="t-close">close</button></nav>
-<div class="redring"></div><canvas id="c"></canvas>
+<div id="orbit"></div><div id="stack"></div><div id="thali"></div><div id="redarc"></div>
+<div class="corner tl"><div class="cin"><img src="assets/paneer.jpg" alt=""><div class="cshine"></div></div></div>
+<div class="corner tr"><div class="cin"><img src="assets/kulcha.jpg" alt=""><div class="cshine"></div></div></div>
+<div class="corner bl"><div class="cin"><img src="assets/lassi.jpg" alt=""><div class="cshine"></div></div></div>
+<div class="corner br"><div class="cin"><img src="assets/dal.jpg" alt=""><div class="cshine"></div></div></div>
+<div class="leaf" style="right:7%;top:26%;rotate:-32deg"></div>
+<div class="leaf" style="left:4%;bottom:31%;rotate:24deg;animation-delay:-3s"></div>
+<canvas id="c"></canvas>
 <div id="plate3d"><div class="inner" id="plateInner">
 <div class="rim"></div><div class="ph"><img id="plateImg" alt="Dish plate"></div>
 <div class="shine"></div><div class="pring"></div>
 <div class="steam"><i></i><i></i><i></i></div>
 <div class="pchip" id="plateChip"></div></div></div>
 <a id="home" href="index.html">← THE KLOVE Home</a>
-<a id="wa" href="https://wa.me/918118050960?text=Hello%20The%20Klove%2C%20I%20want%20to%20book%20a%20table" target="_blank" rel="noopener">Book on WhatsApp</a>
-<footer>Sample menu · prices from public listings, to confirm · +91 81180 50960</footer>
+<a id="wa" href="https://wa.me/918118050960?text=Hello%20The%20Klove%2C%20I%20want%20to%20book%20a%20table" target="_blank" rel="noopener">✆ Book on WhatsApp</a>
 <script src="lib/gsap.min.js"></script>
 <script type="importmap">{"imports":{"three":"./lib/three.module.js"}}</script>
 <script type="module">
 import * as THREE from 'three';
 gsap.ticker.lagSmoothing(0);
-
-/* ============================================================
-   EDIT HERE — everything in the book comes from this one block.
-   Change text, prices, images, colours; pages rebuild from it.
-   price: "₹229" shows the price · "popular" shows a POPULAR pill
-   ============================================================ */
+/* EDIT HERE — menu text, prices, images, colours all come from this block */
 const BOOK = {
   cover: { top:"F I N E   D I N E   ·   J A G A M A R A", name:"THE KLOVE", word:"MENU",
            sub:"north indian · chinese · biryani" },
@@ -143,99 +181,102 @@ const BOOK = {
   ]
 };
 
-/* ---------- page textures: square canvas = exact circle, content in safe zone ---------- */
-const S=1024, C=S/2;
-function cv(){const c=document.createElement('canvas');c.width=c.height=S;return[c,c.getContext('2d')]}
-function paper(x,cat,flip){
-  x.fillStyle=cat?cat.paper:'#ffffff';x.fillRect(0,0,S,S);
-  const g=x.createRadialGradient(C,C,120,C,C,540);
-  g.addColorStop(0,'rgba(255,255,255,0)');g.addColorStop(1,'rgba(16,18,20,.10)');
-  x.fillStyle=g;x.fillRect(0,0,S,S);
-  const s=x.createLinearGradient(flip?S:0,0,flip?S-170:170,0);
-  s.addColorStop(0,'rgba(16,18,20,.28)');s.addColorStop(1,'rgba(16,18,20,0)');
-  x.fillStyle=s;x.fillRect(flip?S-170:0,0,170,S);
+/* half-page textures: 512x1024, content inside the semicircle safe zone */
+const HW=512,HH=1024;
+function cv(){const c=document.createElement('canvas');c.width=HW;c.height=HH;return[c,c.getContext('2d')]}
+function paper(x,cat,left){
+  x.fillStyle='#fdf6e9';x.fillRect(0,0,HW,HH);
+  if(left){x.fillStyle='rgba(255,238,200,.6)';x.fillRect(0,0,HW,HH)}
+  const s=x.createLinearGradient(left?HW:0,0,left?HW-120:120,0);
+  s.addColorStop(0,'rgba(16,18,20,.30)');s.addColorStop(1,'rgba(16,18,20,0)');
+  x.fillStyle=s;x.fillRect(left?HW-120:0,0,120,HH);
 }
 function pill(x,text,cx,y,bg){
-  x.font='600 27px Inter';const w=x.measureText(text).width+56;
-  x.fillStyle=bg;x.beginPath();x.roundRect(cx-w/2,y-27,w,54,27);x.fill();
-  x.fillStyle='#fff';x.textAlign='center';x.fillText(text,cx,y+10);
+  x.font='600 '+(text.length>16?21:25)+'px Inter';const w=x.measureText(text).width+44;
+  x.fillStyle=bg;x.beginPath();x.roundRect(cx-w/2,y-26,w,52,26);x.fill();
+  x.fillStyle='#fff';x.textAlign='center';x.fillText(text,cx,y+9);
 }
 function wrapC(x,text,cx,y,maxW,lh){
   const words=text.split(' ');let line='';
   for(const w of words){if(x.measureText(line+w).width>maxW&&line){x.fillText(line,cx,y);line='';y+=lh}line+=w+' '}
   x.fillText(line,cx,y);return y;
 }
-function coverTex(){
+function coverHalf(left){
   const[c,x]=cv(),b=BOOK.cover;
-  const g=x.createRadialGradient(C,C,60,C,C,560);
-  g.addColorStop(0,'#26282c');g.addColorStop(.6,'#101214');g.addColorStop(1,'#000');
-  x.fillStyle=g;x.fillRect(0,0,S,S);
-  x.strokeStyle='#f13426';x.lineWidth=22;x.beginPath();x.arc(C,C,438,0,7);x.stroke();
-  x.strokeStyle='rgba(255,255,255,.35)';x.lineWidth=3;x.setLineDash([4,14]);
-  x.beginPath();x.arc(C,C,482,0,7);x.stroke();x.setLineDash([]);
-  x.textAlign='center';
-  x.fillStyle='#ff9f37';x.font='600 30px Inter';x.fillText(b.top,C,C-158);
-  x.fillStyle='#fff';x.font='700 104px Inter';x.fillText(b.name,C,C-18);
-  x.fillStyle='#f13426';x.beginPath();x.arc(C+292,C-44,16,0,7);x.fill();
-  x.fillStyle='#fff';x.font='700 88px Inter';x.fillText(b.word,C,C+104);
-  x.fillStyle='#c9c9c9';x.font='500 30px Inter';x.fillText(b.sub,C,C+196);
+  const g=x.createRadialGradient(left?HW:0,512,60,left?HW:0,512,620);
+  g.addColorStop(0,'#5a2d16');g.addColorStop(.65,'#3a1c0d');g.addColorStop(1,'#241005');
+  x.fillStyle=g;x.fillRect(0,0,HW,HH);
+  x.strokeStyle='#f13426';x.lineWidth=20;x.beginPath();
+  x.arc(left?HW:0,512,452,left?Math.PI/2:-Math.PI/2,left?Math.PI*1.5:Math.PI/2);x.stroke();
+  x.strokeStyle='rgba(255,255,255,.35)';x.lineWidth=3;x.setLineDash([4,14]);x.beginPath();
+  x.arc(left?HW:0,512,492,left?Math.PI/2:-Math.PI/2,left?Math.PI*1.5:Math.PI/2);x.stroke();x.setLineDash([]);
+  x.textAlign='center';const cx=HW/2;
+  if(!left){
+    x.fillStyle='#ff9f37';x.font='600 27px Inter';x.fillText('FINE DINE · JAGAMARA',cx,330);
+    x.fillStyle='#fff';x.font='700 76px Inter';x.fillText('KLOVE',cx,470);
+    x.fillStyle='#f13426';x.beginPath();x.arc(cx+168,442,14,0,7);x.fill();
+    x.fillStyle='#fff';x.font='700 72px Inter';x.fillText('MENU',cx,580);
+    x.fillStyle='#c9c9c9';x.font='500 26px Inter';x.fillText('north indian · chinese',cx,660);
+    x.fillText('· biryani ·',cx,700);
+  }else{
+    x.fillStyle='#fff';x.font='700 76px Inter';x.fillText('THE',cx,470);
+    x.fillStyle='#ff9f37';x.font='700 54px Caveat';x.fillText('good food,',cx,580);
+    x.fillText('good mood',cx,640);
+  }
   return c;
 }
-function welcomeTex(){
-  const[c,x]=cv(),b=BOOK.welcome;paper(x,null,true);x.textAlign='center';
-  pill(x,b.kicker,C,196,'#101214');
-  x.fillStyle='#101214';x.font='700 84px Fraunces';
-  b.lines.forEach((l,i)=>x.fillText(l,C,322+i*96));
-  x.fillStyle='#f13426';x.font='700 46px Caveat';
-  b.tags.forEach((l,i)=>x.fillText(l,C,640+i*58));
-  x.fillStyle='#3c3f44';x.font='400 31px Inter';
-  b.info.forEach((l,i)=>x.fillText(l,C,790+i*46));
+function photoHalf(cat,i,img){
+  const[c,x]=cv();paper(x,cat,true);const cx=HW/2;x.textAlign='center';
+  x.strokeStyle='#d92323';x.lineWidth=7;x.beginPath();x.arc(HW,512,486,Math.PI-.62,Math.PI+.5);x.stroke();
+  x.strokeStyle='#e07b2a';x.lineWidth=5;
+  [[70,470],[52,512],[70,554]].forEach(([lx,ly])=>{x.beginPath();x.moveTo(lx,ly);x.lineTo(lx+30,ly-14);x.stroke()});
+  pill(x,cat.kicker,cx,168,cat.accent);
+  x.fillStyle='#2b1a0c';x.font='italic 700 56px Fraunces';
+  const words=cat.title.split(' ');
+  if(words.length>2){x.fillText(words.slice(0,-1).join(' '),cx,262);x.fillText(words.at(-1),cx,326)}
+  else x.fillText(cat.title,cx,290);
+  /* no photo under the 3D plate — the plate asset stands alone */
+  x.strokeStyle='#d92323';x.lineWidth=5;x.beginPath();
+  x.moveTo(cx-90,352);x.quadraticCurveTo(cx,368,cx+90,352);x.stroke();
+  x.fillStyle='#2b1a0c';x.font='600 36px Inter';wrapC(x,cat.caption,cx,838,336,46);
+  x.fillStyle='#6e6e6e';x.font='500 22px Inter';x.fillText('0'+(i+1)+' — THE KLOVE',cx,922);
   return c;
 }
-function photoPage(cat,i,img){
-  const[c,x]=cv();paper(x,cat,true);x.textAlign='center';
-  pill(x,cat.kicker,C,196,cat.accent);
-  x.fillStyle='#101214';x.font='700 66px Fraunces';x.fillText(cat.title,C,292);
-  x.save();x.beginPath();x.arc(C,560,218,0,7);x.clip();
-  const sc=Math.max(436/img.width,436/img.height);
-  x.drawImage(img,C-img.width*sc/2,560-img.height*sc/2,img.width*sc,img.height*sc);x.restore();
-  x.strokeStyle=cat.accent;x.lineWidth=10;x.beginPath();x.arc(C,560,218,0,7);x.stroke();
-  x.fillStyle='#101214';x.font='700 46px Caveat';x.fillText(cat.caption,C,838);
-  x.fillStyle='#6e6e6e';x.font='500 24px Inter';x.fillText('0'+(i+1)+' — THE KLOVE',C,896);
-  return c;
-}
-function itemsPage(cat,i){
-  const[c,x]=cv();paper(x,cat,false);x.textAlign='center';
-  pill(x,'THE MENU',C,196,cat.accent);
-  const left=232,right=S-232;let y=300;
+function itemsHalf(cat,i){
+  const[c,x]=cv();paper(x,cat,false);
+  x.strokeStyle='#d92323';x.lineWidth=7;x.beginPath();x.arc(0,512,486,-.5,.62);x.stroke();const cx=HW/2;x.textAlign='center';
+  pill(x,'THE MENU',cx,168,'#101214');
+  let y=262;
   for(const[name,sub,price]of cat.items){
-    x.textAlign='left';x.fillStyle='#101214';x.font='600 39px Fraunces';
-    x.fillText(name,left,y,420);
+    const dy=(y-512)/512, half=Math.sqrt(Math.max(1-dy*dy,0))*512;
+    const right=Math.min(half-34,478);
+    x.textAlign='left';x.fillStyle='#2b1a0c';x.font='600 29px Inter';
+    x.fillText(name,44,y,Math.max(right-168,170));
     x.textAlign='right';
     if(price==='popular'){
-      x.font='600 21px Inter';const w=148;
-      x.fillStyle=cat.accent;x.beginPath();x.roundRect(right-w,y-33,w,42,21);x.fill();
-      x.fillStyle='#fff';x.fillText('POPULAR',right-20,y-4);
-    }else{x.fillStyle=cat.accent;x.font='700 37px Inter';x.fillText(price,right,y)}
-    if(sub){x.textAlign='left';x.fillStyle='#6e6e6e';x.font='400 26px Inter';x.fillText(sub,left,y+36);y+=36}
+      x.font='600 19px Inter';
+      x.fillStyle=cat.accent;x.beginPath();x.roundRect(right-128,y-30,128,38,19);x.fill();
+      x.fillStyle='#fff';x.fillText('POPULAR',right-16,y-4);
+    }else{x.fillStyle='#f13426';x.font='700 30px Inter';x.fillText(price,right,y)}
+    if(sub){x.textAlign='left';x.fillStyle='#6e6e6e';x.font='400 23px Inter';x.fillText(sub,44,y+32,330);y+=32}
     x.strokeStyle='rgba(16,18,20,.22)';x.setLineDash([3,9]);x.lineWidth=3;
-    x.beginPath();x.moveTo(left,y+22);x.lineTo(right,y+22);x.stroke();x.setLineDash([]);
-    y+=76;
+    x.beginPath();x.moveTo(44,y+20);x.lineTo(right,y+20);x.stroke();x.setLineDash([]);
+    y+=74;
   }
-  x.textAlign='center';x.fillStyle='#3c3f44';x.font='italic 400 27px Inter';
-  wrapC(x,cat.note,C,Math.max(y+20,820),520,36);
+  x.textAlign='center';x.fillStyle='#3c3f44';x.font='italic 400 24px Inter';
+  wrapC(x,cat.note,cx-14,Math.min(y+22,896),300,34);
   return c;
 }
-function backTex(){
-  const[c,x]=cv(),b=BOOK.back;paper(x,null,true);x.textAlign='center';
-  x.fillStyle='#101214';x.font='700 80px Fraunces';
-  b.lines.forEach((l,i)=>x.fillText(l,C,400+i*100));
-  x.fillStyle='#f13426';x.font='700 50px Caveat';x.fillText(b.sub,C,650);
-  pill(x,b.cta,C,760,'#1e7a46');
+function backHalf(){
+  const[c,x]=cv(),b=BOOK.back;paper(x,null,true);const cx=HW/2;x.textAlign='center';
+  x.fillStyle='#101214';x.font='700 62px Fraunces';
+  b.lines.forEach((l,i)=>x.fillText(l,cx,420+i*82));
+  x.fillStyle='#f13426';x.font='700 44px Caveat';wrapC(x,b.sub,cx,640,380,50);
+  pill(x,b.cta,cx,760,'#1e7a46');
   return c;
 }
 
-/* ---------- 3D circular book ---------- */
+/* ---------- 3D semicircle book: two halves = one full circle ---------- */
 const canvas=document.getElementById('c');
 const renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true});
 renderer.setPixelRatio(Math.min(devicePixelRatio,2));
@@ -249,15 +290,14 @@ const rim=new THREE.PointLight(0xff8a3d,36,30);rim.position.set(-6,2,4);scene.ad
 const wall=new THREE.Mesh(new THREE.PlaneGeometry(40,24),new THREE.ShadowMaterial({opacity:.10}));
 wall.position.z=-1.5;wall.receiveShadow=true;scene.add(wall);
 
-const book=new THREE.Group();book.rotation.x=-.045;scene.add(book);
-const R=1.61,SEG=160;
-const boardGeo=new THREE.CylinderGeometry(R,R,.09,180);
-const boardMat=new THREE.MeshStandardMaterial({color:0x101214,roughness:.75});
-const boardR=new THREE.Mesh(boardGeo,boardMat);
-boardR.rotation.x=Math.PI/2;boardR.position.set(R,0,-.16);
-boardR.castShadow=boardR.receiveShadow=true;book.add(boardR);
-const boardL=boardR.clone();boardL.position.x=-R;boardL.visible=false;book.add(boardL);
-
+const book=new THREE.Group();book.rotation.x=-.04;scene.add(book);
+const R=1.61,SEG=140;
+function halfGeo(){
+  const g=new THREE.CircleGeometry(R,180,-Math.PI/2,Math.PI); /* right semicircle, spine x=0 */
+  const pos=g.attributes.position,uv=g.attributes.uv;
+  for(let i=0;i<pos.count;i++){uv.setXY(i,pos.getX(i)/R,(pos.getY(i)/R+1)/2);pos.setY(i,pos.getY(i)*1)}
+  return g;
+}
 function tex(c,mirror){
   const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8;
   if(mirror){t.wrapS=THREE.RepeatWrapping;t.repeat.x=-1}
@@ -265,8 +305,7 @@ function tex(c,mirror){
 }
 const sheets=[];
 function makeSheet(frontC,backC,z){
-  const geo=new THREE.CircleGeometry(R,180);geo.translate(R,0,0);
-  const base=geo.attributes.position.array.slice();
+  const geo=halfGeo(),base=geo.attributes.position.array.slice();
   const mat=(c,side,mirror)=>new THREE.MeshStandardMaterial({
     map:tex(c,mirror),emissive:0xffffff,emissiveMap:tex(c,mirror),
     emissiveIntensity:.55,roughness:.88,side});
@@ -277,21 +316,32 @@ function makeSheet(frontC,backC,z){
   const s={g,geo,base,angle:0,bend:0};sheets.push(s);return s;
 }
 function bendSheet(s){
-  const pos=s.geo.attributes.position,ds=(2*R)/SEG;
+  const pos=s.geo.attributes.position,ds=R/SEG;
   for(let i=0;i<pos.count;i++){
-    const ox=s.base[i*3],oy=s.base[i*3+1],u=ox/(2*R);
+    const ox=s.base[i*3],oy=s.base[i*3+1],u=ox/R;
     let px=0,pz=0;const steps=Math.round(u*SEG);
     for(let j=0;j<steps;j++){const uu=(j+.5)/SEG;
       const phi=s.angle+s.bend*Math.sin(Math.PI*uu);
       px+=Math.cos(phi)*ds;pz+=-Math.sin(phi)*ds}
-    pos.setXYZ(i,px,oy,pz+Math.sin(Math.PI*u)*Math.abs(s.bend)*.14);
+    pos.setXYZ(i,px,oy,pz+Math.sin(Math.PI*u)*Math.abs(s.bend)*.12);
   }
   pos.needsUpdate=true;s.geo.computeVertexNormals();
 }
+/* boards: left = cover left half, right = dark under-board */
+let boardL,boardR;
+function makeBoards(){
+  const mat=c=>new THREE.MeshStandardMaterial({map:tex(c,false),
+    emissive:0xffffff,emissiveMap:tex(c,false),emissiveIntensity:.5,roughness:.8,side:THREE.DoubleSide});
+  boardL=new THREE.Mesh(halfGeo(),mat(coverHalf(true)));
+  boardL.rotation.y=Math.PI;boardL.position.z=-.14;
+  boardR=new THREE.Mesh(halfGeo(),new THREE.MeshStandardMaterial({color:0x101214,roughness:.8,side:THREE.DoubleSide}));
+  boardR.position.z=-.14;
+  boardL.castShadow=boardR.castShadow=true;boardL.receiveShadow=boardR.receiveShadow=true;
+  book.add(boardL,boardR);
+}
 
 let cur=0,opened=false,busy=false,orbit=false,fanned=false;
-const hint=document.getElementById('hint');
-const tabsEl=document.getElementById('tabs');
+const hint=document.getElementById('hint'),tabsEl=document.getElementById('tabs');
 tabsEl.innerHTML=BOOK.categories.map((cat,i)=>
   `<button data-i="${i}">0${i+1}<span> ${cat.tab}</span></button>`).join('');
 function markTabs(){syncPlate();tabsEl.querySelectorAll('button')
@@ -300,22 +350,32 @@ function markTabs(){syncPlate();tabsEl.querySelectorAll('button')
 const loadImg=src=>new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.src=src});
 Promise.all([document.fonts.ready,...BOOK.categories.map(cat=>loadImg(cat.image))])
 .then(([, ...imgs])=>{
-  const cats=BOOK.categories;
-  makeSheet(coverTex(),photoPage(cats[0],0,imgs[0]),.30);
-  cats.forEach((cat,i)=>makeSheet(itemsPage(cat,i),
-    i<cats.length-1?photoPage(cats[i+1],i+1,imgs[i+1]):backTex(),.24-i*.045));
+  const cats=BOOK.categories;makeBoards();
+  makeSheet(coverHalf(false),photoHalf(cats[0],0,imgs[0]),.30);
+  cats.forEach((cat,i)=>makeSheet(itemsHalf(cat,i),
+    i<cats.length-1?photoHalf(cats[i+1],i+1,imgs[i+1]):backHalf(),.24-i*.045));
   sheets.forEach(bendSheet);
-  book.position.x=-R;
   const l=document.getElementById('load');l.style.opacity=0;setTimeout(()=>l.remove(),650);
   resize();markTabs();
 });
 
+const orbitEl=document.getElementById('orbit');
 function resize(){
   const w=innerWidth,h=innerHeight;renderer.setSize(w,h);
   camera.aspect=w/h;
-  const fitW=6.9/(2*Math.tan(37*Math.PI/360)*(w/h));
-  camera.position.z=Math.max(w<h?8.6:7.3,fitW);
-  book.position.y=w<h?-.28:-.15;
+  const mob=w<640, centerY=mob?.60:.56;
+  const dia=Math.min(w*.96,h-(mob?372:330));  /* big circle only */
+  const visW=(2*R)*w/dia;
+  camera.position.z=visW/(2*Math.tan(37*Math.PI/360)*(w/h));
+  const visH=2*camera.position.z*Math.tan(37*Math.PI/360);
+  book.position.y=.3-(centerY-.5)*visH;
+  orbitEl.style.width=orbitEl.style.height=(dia+44)+'px';
+  orbitEl.style.top=(centerY*100)+'%';
+  const th=document.getElementById('thali');
+  th.style.width=th.style.height=(dia+22)+'px';th.style.top=(centerY*100)+'%';
+  const st=document.getElementById('stack'),ra=document.getElementById('redarc');
+  st.style.width=st.style.height=(dia+86)+'px';st.style.top=(centerY*100)+'%';
+  ra.style.width=ra.style.height=(dia+72)+'px';ra.style.top=(centerY*100)+'%';
   camera.updateProjectionMatrix();
 }
 addEventListener('resize',resize);resize();
@@ -323,19 +383,13 @@ addEventListener('resize',resize);resize();
 function animateSheet(s,to,dur=1.25,onDone){
   const from=s.angle,proxy={t:0};
   gsap.to(proxy,{t:1,duration:dur,ease:'power2.inOut',
-    onUpdate(){
-      s.angle=from+(to-from)*proxy.t;
-      s.bend=Math.sin(proxy.t*Math.PI)*(to<from?-.55:.55);
-      bendSheet(s);
-    },
+    onUpdate(){s.angle=from+(to-from)*proxy.t;
+      s.bend=Math.sin(proxy.t*Math.PI)*(to<from?-.5:.5);bendSheet(s)},
     onComplete(){s.bend=0;bendSheet(s);onDone&&onDone()}});
 }
 function openBook(done){
   if(opened){done&&done();return}
-  opened=true;busy=true;
-  hint.textContent='drag a page to turn · drag outside to orbit';
-  boardL.visible=true;
-  gsap.to(book.position,{x:0,duration:1.25,ease:'power2.inOut'});
+  opened=true;busy=true;hint.textContent='drag a page to turn · hover the plate';
   animateSheet(sheets[0],-Math.PI,1.25,()=>{busy=false;markTabs();done&&done()});
 }
 function turn(dir){
@@ -346,11 +400,9 @@ function turn(dir){
 }
 function goTo(n){
   if(busy||(n===cur&&opened))return;
-  const step=()=>{
-    if(cur===n){busy=false;markTabs();return}
+  const step=()=>{if(cur===n){busy=false;markTabs();return}
     const dir=n>cur?1:-1;cur+=dir;markTabs();
-    animateSheet(sheets[dir>0?cur:cur+1],dir>0?-Math.PI:0,.7,step);
-  };
+    animateSheet(sheets[dir>0?cur:cur+1],dir>0?-Math.PI:0,.7,step)};
   opened?(busy=true,step()):openBook(()=>{busy=true;step()});
 }
 tabsEl.querySelectorAll('button').forEach(b=>b.onclick=()=>goTo(+b.dataset.i));
@@ -358,46 +410,40 @@ document.getElementById('t-turn').onclick=()=>turn(1);
 document.getElementById('t-orbit').onclick=e=>{orbit=!orbit;e.target.classList.toggle('on',orbit)};
 document.getElementById('t-front').onclick=()=>{
   orbit=false;document.getElementById('t-orbit').classList.remove('on');
-  gsap.to(book.rotation,{x:-.045,y:0,duration:.9,ease:'power3.out'})};
+  gsap.to(book.rotation,{x:-.04,y:0,duration:.9,ease:'power3.out'})};
 document.getElementById('t-fan').onclick=e=>{
   const go=()=>{fanned=!fanned;e.target.classList.toggle('on',fanned);
     sheets.forEach((s,i)=>{if(i===0)return;
-      animateSheet(s,fanned?-Math.PI*(.1+i*.155):(i<=cur?-Math.PI:0),1.1)})};
+      animateSheet(s,fanned?-Math.PI*(.12+i*.15):(i<=cur?-Math.PI:0),1.1)})};
   opened?go():openBook(go)};
 document.getElementById('t-close').onclick=()=>{
   if(!opened||busy)return;busy=true;fanned=false;
   document.getElementById('t-fan').classList.remove('on');
   let i=sheets.length-1;
-  const step=()=>{if(i<0){opened=false;cur=0;busy=false;boardL.visible=false;markTabs();
+  const step=()=>{if(i<0){opened=false;cur=0;busy=false;markTabs();
       hint.textContent='drag the cover to open';return}
-    animateSheet(sheets[i],0,.55,step);i--};
-  gsap.to(book.position,{x:-R,duration:1.4,ease:'power2.inOut'});step()};
+    animateSheet(sheets[i],0,.55,step);i--};step()};
 addEventListener('keydown',e=>{
   if(e.key==='ArrowRight')turn(1);if(e.key==='ArrowLeft')turn(-1)});
 
-let drag=null;
-canvas.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY,moved:false}});
-addEventListener('pointermove',e=>{
-  if(!drag)return;
-  const dx=e.clientX-drag.x,dy=e.clientY-drag.y;
-  if(Math.abs(dx)+Math.abs(dy)>6)drag.moved=true;
-  if(orbit||(!opened&&Math.abs(dy)>Math.abs(dx))){
-    gsap.to(book.rotation,{y:THREE.MathUtils.clamp(dx*.004,-.7,.7),
-      x:-.045+THREE.MathUtils.clamp(dy*.0025,-.35,.35),duration:.5,overwrite:'auto'})}
-});
-addEventListener('pointerup',e=>{
-  if(!drag)return;const dx=e.clientX-drag.x;
-  if(!drag.moved){if(!opened)openBook();else turn(e.clientX>innerWidth/2?1:-1)}
-  else if(opened&&Math.abs(dx)>60)turn(dx<0?1:-1);
-  drag=null;
-});
-
-/* ---------- 3D plate asset on the photo page ---------- */
+/* 3D plate asset on the photo half */
 const plateEl=document.getElementById('plate3d'),plateInner=document.getElementById('plateInner');
 const plateImg=document.getElementById('plateImg'),plateChip=document.getElementById('plateChip');
+const CORNERS=[ /* tl,tr,bl,br per category — change on every flip */
+ ['assets/paneer.jpg','assets/kulcha.jpg','assets/lassi.jpg','assets/dal.jpg'],
+ ['assets/tandoori.jpg','assets/biryani.jpg','assets/noodles.jpg','assets/kulcha.jpg'],
+ ['assets/kulcha.jpg','assets/tandoori.jpg','assets/dal.jpg','assets/paneer.jpg'],
+ ['assets/babycorn.jpg','assets/noodles.jpg','assets/lassi.jpg','assets/tandoori.jpg'],
+ ['assets/dal.jpg','assets/paneer.jpg','assets/biryani.jpg','assets/noodles.jpg']];
 const PLATES=['assets/plate-tandoori.png','assets/paneer.jpg','assets/biryani.jpg','assets/noodles.jpg','assets/kulcha.jpg'];
 function syncPlate(){
   plateImg.src=PLATES[cur];
+  document.querySelectorAll('.corner img').forEach((img,i)=>{
+    const src=CORNERS[cur][i];
+    if(img.getAttribute('src')!==src){
+      img.style.transition='opacity .45s';img.style.opacity=0;
+      setTimeout(()=>{img.src=src;img.onload=()=>img.style.opacity=1},220);
+    }});
   const top=BOOK.categories[cur].items[0];
   plateChip.textContent=top[2]==='popular'?'★ POPULAR':top[2];
 }
@@ -407,13 +453,12 @@ function placePlate(){
   const show=opened&&!busy&&!fanned&&sheets.length;
   plateEl.classList.toggle('show',!!show);
   if(!show)return;
-  _v.set(-R,book.position.y+(560-512)/1024*2*R*-1,0.34).project(camera);
-  const cx=(_v.x*.5+.5)*innerWidth, cy=(-_v.y*.5+.5)*innerHeight;
-  _v.set(-R+436/1024*R,book.position.y,0.34).project(camera);
-  const ex=(_v.x*.5+.5)*innerWidth;
-  const d=Math.abs(ex-cx)*2;
+  _v.set(-R/2,book.position.y-(590-512)/1024*2*R,.34).project(camera);
+  const cx=(_v.x*.5+.5)*innerWidth,cy=(-_v.y*.5+.5)*innerHeight;
+  _v.set(-R/2+372/512*R/2,book.position.y,.34).project(camera);
+  const d=Math.abs(((_v.x*.5+.5)*innerWidth)-cx)*2;
   plateEl.style.width=plateEl.style.height=d+'px';
-  plateEl.style.left=(cx-d/2)+'px';plateEl.style.top=(cy-d/2)+'px';
+  plateEl.style.left=(cx-d/2)+'px';plateEl.style.top=(cy-d/2-d*.055)+'px';
 }
 gsap.to(plateInner,{y:-7,duration:2.6,yoyo:true,repeat:-1,ease:'sine.inOut'});
 function plateTilt(cx,cy){
@@ -429,6 +474,36 @@ plateEl.addEventListener('pointerleave',()=>{plateEl.classList.remove('touch');p
 plateEl.addEventListener('pointerdown',e=>{plateEl.classList.add('touch');plateTilt(e.clientX,e.clientY);
   drag={x:e.clientX,y:e.clientY,moved:false}});
 plateEl.addEventListener('pointerup',()=>setTimeout(()=>{plateEl.classList.remove('touch');plateRest()},900));
+
+let drag=null;
+canvas.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY,moved:false}});
+addEventListener('pointermove',e=>{
+  if(!drag)return;
+  const dx=e.clientX-drag.x,dy=e.clientY-drag.y;
+  if(Math.abs(dx)+Math.abs(dy)>6)drag.moved=true;
+  if(orbit){gsap.to(book.rotation,{y:THREE.MathUtils.clamp(dx*.004,-.7,.7),
+    x:-.04+THREE.MathUtils.clamp(dy*.0025,-.35,.35),duration:.5,overwrite:'auto'})}
+});
+addEventListener('pointerup',e=>{
+  if(!drag)return;const dx=e.clientX-drag.x;
+  if(!drag.moved){if(!opened)openBook();else turn(e.clientX>innerWidth/2?1:-1)}
+  else if(opened&&Math.abs(dx)>60)turn(dx<0?1:-1);
+  drag=null;
+});
+/* every corner plate is a 3D asset too: tilt + shine on hover/touch */
+document.querySelectorAll('.corner').forEach((el,i)=>{
+  const inner=el.querySelector('.cin');
+  gsap.to(inner,{y:-6-i*1.5,duration:2.4+i*.35,yoyo:true,repeat:-1,ease:'sine.inOut'});
+  const tilt=e=>{const r=el.getBoundingClientRect();
+    const nx=(e.clientX-r.left)/r.width-.5,ny=(e.clientY-r.top)/r.height-.5;
+    gsap.to(inner,{rotationY:nx*30,rotationX:-ny*26,scale:1.07,duration:.5,ease:'power2.out',overwrite:'auto'});
+    inner.style.setProperty('--lx',(35+nx*55)+'%');inner.style.setProperty('--ly',(28+ny*55)+'%')};
+  const rest=()=>gsap.to(inner,{rotationY:0,rotationX:0,scale:1,duration:.9,ease:'elastic.out(1,.55)',overwrite:'auto'});
+  el.addEventListener('pointermove',tilt);
+  el.addEventListener('pointerdown',tilt);
+  el.addEventListener('pointerleave',rest);
+  el.addEventListener('pointerup',()=>setTimeout(rest,800));
+});
 syncPlate();
 renderer.setAnimationLoop(()=>{renderer.render(scene,camera);placePlate()});
 </script></body></html>
