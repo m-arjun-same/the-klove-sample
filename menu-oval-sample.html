@@ -270,7 +270,7 @@ const R=1.61,SEG=140;
 function halfGeo(){
   const g=new THREE.CircleGeometry(R,180,-Math.PI/2,Math.PI); /* right semicircle, spine x=0 */
   const pos=g.attributes.position,uv=g.attributes.uv;
-  for(let i=0;i<pos.count;i++){uv.setXY(i,pos.getX(i)/R,(pos.getY(i)/R+1)/2);pos.setY(i,pos.getY(i)*1.3)}
+  for(let i=0;i<pos.count;i++){uv.setXY(i,pos.getX(i)/R,(pos.getY(i)/R+1)/2);pos.setY(i,pos.getY(i)*1)}
   return g;
 }
 function tex(c,mirror){
@@ -339,15 +339,15 @@ function resize(){
   const w=innerWidth,h=innerHeight;renderer.setSize(w,h);
   camera.aspect=w/h;
   const mob=w<640, centerY=mob?.545:.535;
-  const dia=Math.min(w*.94,(h-(mob?252:210))/1.3);  /* oval book fills mobile height */
+  const dia=Math.min(w*.98,h-(mob?252:210));  /* big circle only */
   const visW=(2*R)*w/dia;
   camera.position.z=visW/(2*Math.tan(37*Math.PI/360)*(w/h));
   const visH=2*camera.position.z*Math.tan(37*Math.PI/360);
   book.position.y=.3-(centerY-.5)*visH;
-  orbitEl.style.width=(dia+64)+'px';orbitEl.style.height=(dia*1.3+64)+'px';
+  orbitEl.style.width=orbitEl.style.height=(dia+44)+'px';
   orbitEl.style.top=(centerY*100)+'%';
   const th=document.getElementById('thali');
-  th.style.width=(dia+30)+'px';th.style.height=(dia*1.3+30)+'px';th.style.top=(centerY*100)+'%';
+  th.style.width=th.style.height=(dia+22)+'px';th.style.top=(centerY*100)+'%';
   camera.updateProjectionMatrix();
 }
 addEventListener('resize',resize);resize();
@@ -425,7 +425,7 @@ function placePlate(){
   const show=opened&&!busy&&!fanned&&sheets.length;
   plateEl.classList.toggle('show',!!show);
   if(!show)return;
-  _v.set(-R/2,book.position.y-(590-512)/1024*2*R*1.3,.34).project(camera);
+  _v.set(-R/2,book.position.y-(590-512)/1024*2*R,.34).project(camera);
   const cx=(_v.x*.5+.5)*innerWidth,cy=(-_v.y*.5+.5)*innerHeight;
   _v.set(-R/2+372/512*R/2,book.position.y,.34).project(camera);
   const d=Math.abs(((_v.x*.5+.5)*innerWidth)-cx)*2;
